@@ -85,7 +85,7 @@ export const projects: Project[] = [
     ],
     link: repo('WebShield'),
     imageUrl: image('WebShield'),
-    tags: ['React.js', 'TypeScript', 'Node.js', 'MongoDB'],
+    tags: ['React.js', 'TypeScript', 'Node.js', 'Express.js'],
   },
   {
     title: 'AutoLang',
