@@ -1,7 +1,15 @@
 import { motion } from 'motion/react'
 import { FiGithub } from 'react-icons/fi'
 
-const Card = ({ project }: any) => {
+interface Project {
+  title: string
+  description: string
+  imageUrl: string
+  link: string
+  tags: string[]
+}
+
+const Card = ({ project }: { project?: Project }) => {
   if (project === undefined) return null
 
   return (

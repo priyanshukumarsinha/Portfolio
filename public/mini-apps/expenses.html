@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expenses | Mini apps</title>
+  <meta name="description" content="Add income and expenses, and see where the money goes.">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="apps.css">
+</head>
+<body>
+  <main class="page">
+    <p><a href="index.html">← Mini apps</a></p>
+    <h1>Expenses</h1>
+    <p class="lead">Everything you add stays in this browser. Nothing is sent anywhere.</p>
+    <div class="grid section">
+      <div class="card"><p class="quiet">Income</p><p class="number" id="income"></p></div>
+      <div class="card"><p class="quiet">Expenses</p><p class="number" id="spent"></p></div>
+      <div class="card"><p class="quiet">Balance</p><p class="number" id="balance"></p></div>
+    </div>
+
+    <form id="form" class="card section" novalidate>
+      <h2>Add an entry</h2>
+      <div class="grid">
+        <label class="field">What for<input name="name" maxlength="60" autocomplete="off"></label>
+        <label class="field">Amount in ₹<input name="amount" inputmode="decimal" autocomplete="off"></label>
+        <label class="field">Type<select name="category"></select></label>
+        <label class="field">Date<input name="date" type="date"></label>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <button class="button">Add</button>
+    </form>
+
+    <section class="section" id="where" hidden><h2>Where it goes</h2><div id="bars" class="bars"></div></section>
+    <section class="section">
+      <h2>Entries</h2>
+      <p id="empty">Nothing yet. Add your first entry above.</p>
+      <div class="table" id="table" hidden><table>
+        <thead><tr><th>Date</th><th>What for</th><th>Type</th><th>Amount</th><th><span class="hidden">Delete</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+    <p class="quiet section">The first version, from 2024 or earlier, is on <a href="https://github.com/priyanshukumarsinha/Expenses">GitHub</a>. That one was only a design. This version works.</p>
+  </main>
+  <script type="module">
+    import { CATEGORIES, checkEntry, INCOME, readEntries, totals, writeEntries } from "./expenses.js";
+
+    const $ = (id) => document.getElementById(id);
+    const form = $("form");
+    const money = (paise) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(paise / 100);
+    // local date, because toISOString() gives yesterday in India before 5:30 am
+    const today = () => new Date().toLocaleDateString("en-CA");
+
+    form.category.append(...CATEGORIES.map((name) => new Option(name)));
+    form.date.value = today();
+    let entries = [];
+    try { entries = readEntries(localStorage); } catch { /* storage is blocked, so start empty */ }
+
+    const save = (next) => {
+      try {
+        writeEntries(localStorage, next);
+      } catch {
+        $("error").textContent = "This browser could not save the change.";
+        return false;
+      }
+      entries = next;
+      show();
+      return true;
+    };
+
+    const cell = (content) => {
+      const td = document.createElement("td");
+      td.append(content);
+      return td;
+    };
+
+    const show = () => {
+      const { income, spent, byCategory } = totals(entries);
+      $("income").textContent = money(income);
+      $("spent").textContent = money(spent);
+      $("balance").textContent = money(income - spent);
+      $("empty").hidden = entries.length > 0;
+      $("table").hidden = entries.length === 0;
+      $("where").hidden = byCategory.length === 0;
+
+      $("bars").replaceChildren(...byCategory.map(([name, paise]) => {
+        const row = document.createElement("div");
+        const label = document.createElement("p");
+        const bar = document.createElement("div");
+        label.textContent = `${name}: ${money(paise)} (${Math.round((paise / spent) * 100)}%)`;
+        bar.className = "bar";
+        bar.style.width = `${(paise / byCategory[0][1]) * 100}%`;
+        row.append(label, bar);
+        return row;
+      }));
+
+      $("rows").replaceChildren(...entries.map((entry) => {
+        const row = document.createElement("tr");
+        const remove = document.createElement("button");
+        remove.className = "link";
+        remove.textContent = "Delete";
+        remove.setAttribute("aria-label", `Delete ${entry.name}`);
+        remove.addEventListener("click", () => save(entries.filter((one) => one !== entry)));
+        row.append(cell(entry.date), cell(entry.name), cell(entry.category), cell(`${entry.category === INCOME ? "+" : "−"}${money(entry.paise)}`), cell(remove));
+        return row;
+      }));
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { entry, error, field } = checkEntry(Object.fromEntries(new FormData(form)));
+      $("error").textContent = error ?? "";
+      if (error) return form[field].focus();
+      const next = [entry, ...entries].sort((a, b) => b.date.localeCompare(a.date));
+      if (save(next)) {
+        form.elements.name.value = "";
+        form.amount.value = "";
+        form.elements.name.focus();
+      }
+    });
+    show();
+  </script>
+</body>
+</html>

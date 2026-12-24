@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hangman | Mini apps</title>
+  <meta name="description" content="Guess the word from a hint.">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="apps.css">
+</head>
+<body>
+  <main class="page">
+    <p><a href="index.html">← Mini apps</a></p>
+    <h1>Hangman</h1>
+    <p class="lead" id="hint"></p>
+    <div class="hangman">
+      <svg viewBox="0 0 200 220" role="img" aria-labelledby="left">
+        <path d="M20 210h110M50 210V15h80v25" />
+        <g id="man">
+          <circle cx="130" cy="60" r="20" />
+          <path d="M130 80v65" />
+          <path d="M130 95l-28 28" />
+          <path d="M130 95l28 28" />
+          <path d="M130 145l-24 45" />
+          <path d="M130 145l24 45" />
+        </g>
+      </svg>
+      <div>
+        <p id="word" class="word"></p>
+        <p id="left" aria-live="polite"></p>
+        <div id="keys" class="keys"></div>
+        <button id="again" class="button">New word</button>
+      </div>
+    </div>
+    <p class="quiet section">The first version, from 2024 or earlier, is on <a href="https://github.com/priyanshukumarsinha/javascript_hangman">GitHub</a>. This version adds more words, and pressing a wrong letter twice no longer costs two chances.</p>
+  </main>
+  <script type="module">
+    import { guess, isLost, isWon, MAX_WRONG, newGame, shownWord, wrongLetters } from "./hangman.js";
+
+    const $ = (id) => document.getElementById(id);
+    let game = newGame();
+
+    const keys = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => {
+      const key = document.createElement("button");
+      key.className = "button quiet";
+      key.textContent = letter;
+      key.addEventListener("click", () => play(letter));
+      $("keys").append(key);
+      return key;
+    });
+
+    const show = () => {
+      const wrong = wrongLetters(game).length;
+      const over = isWon(game) || isLost(game);
+      $("hint").textContent = `Hint: ${game.hint}.`;
+      $("word").textContent = shownWord(game).join(" ");
+      $("word").setAttribute("aria-label", shownWord(game).map((l) => (l === "_" ? "blank" : l)).join(", "));
+      $("left").textContent = isWon(game) ? "You won." : isLost(game) ? `No chances left. The word was ${game.word}.` : `${MAX_WRONG - wrong} chances left`;
+      [...$("man").children].forEach((part, i) => part.classList.toggle("on", i < wrong));
+      for (const key of keys) {
+        const used = game.guessed.includes(key.textContent);
+        key.disabled = used || over;
+        key.classList.toggle("hit", used && game.word.includes(key.textContent));
+      }
+    };
+    const play = (letter) => { game = guess(game, letter); show(); };
+
+    addEventListener("keydown", (e) => {
+      if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) play(e.key.toUpperCase());
+    });
+    $("again").addEventListener("click", () => { game = newGame(game.word); show(); });
+    show();
+  </script>
+</body>
+</html>

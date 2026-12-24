@@ -26,6 +26,14 @@ const Projects = () => {
           </motion.div>
         ))}
       </div>
+
+      {/* A plain page in public/mini-apps, so it is an ordinary link */}
+      <a
+        href="/mini-apps/index.html"
+        className="mt-6 inline-block text-white/70 underline underline-offset-4 decoration-gray-600 hover:decoration-white hover:text-white/90 transition-all"
+      >
+        Try my mini apps
+      </a>
     </SectionContainer>
   )
 }
