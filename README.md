@@ -8,6 +8,8 @@ The personal site of Priyanshu Kumar Sinha, Product Engineer.
 
 Experience, featured projects, latest articles from dev.to, tech stack, achievements and contact links.
 
+The [playground](https://priyanshukumarsinha.vercel.app/playground/) runs SchedLang, AutoLang, SignalLang and SensorLang in the visitor's browser. No server is involved.
+
 ## Built with
 
 React, TypeScript, Vite, Tailwind CSS and Motion. Deployed on Vercel.
@@ -30,5 +32,14 @@ npm run dev
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |
 | Colours and theme | `src/index.css` |
+| Playground examples and texts | `src/playground/languages.ts` |
+
+## Update a language in the playground
+
+The files in `public/playground` are made from the four language repositories with [Emscripten](https://emscripten.org). After changing a language, run:
+
+```bash
+playground/build-languages.sh <folder that holds the four repositories>
+```
 
 Anything named `VITE_...` ends up in the public JavaScript, so never put a private key there.

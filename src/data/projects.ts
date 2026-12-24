@@ -5,6 +5,8 @@ export interface Project {
   imageUrl: string
   tags: string[]
   liveLink: string
+  // a page where visitors can try it, shown as a button on the card
+  tryLink?: string
 }
 
 const repo = (name: string) => `https://github.com/priyanshukumarsinha/${name}`
@@ -31,6 +33,7 @@ export const projects: Project[] = [
     imageUrl: image('SchedLang'),
     tags: ['C++', 'Compiler Design'],
     liveLink: repo('SchedLang'),
+    tryLink: '/playground/#schedlang',
   },
   {
     title: 'HTTP Server',
@@ -57,6 +60,7 @@ export const projects: Project[] = [
     imageUrl: image('AutoLang'),
     tags: ['C++', 'Type Checking'],
     liveLink: repo('AutoLang'),
+    tryLink: '/playground/#autolang',
   },
   {
     title: 'Restaurant App',

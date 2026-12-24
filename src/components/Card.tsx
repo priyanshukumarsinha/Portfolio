@@ -31,7 +31,16 @@ const Card = ({ project }: any) => {
           </div>
           
           {/* External Links */}
-          <div className="flex gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 flex-shrink-0">
+            {project.tryLink && (
+              <a
+                href={project.tryLink}
+                aria-label={`Try ${project.title}`}
+                className="px-3 py-1 rounded-md border border-white/10 text-sm text-white/70 hover:text-white hover:border-white/20 transition-all"
+              >
+                Try it
+              </a>
+            )}
             <motion.a
               href={project.link}
               target="_blank"
