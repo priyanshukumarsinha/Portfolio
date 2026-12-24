@@ -12,7 +12,7 @@ const Intro = () => {
         className="text-base md:text-lg text-white/70 flex flex-col gap-5 md:gap-6 leading-relaxed"
       >
         <p>
-          I'm a Product Engineer Intern at EdgeVerve Systems, building banking workflows and conversational AI systems. I specialize in <span className="text-white font-semibold">React.js, TypeScript, and Agentic AI</span>, crafting intelligent, user-centric interfaces for complex financial workflows.
+          I'm a Product Engineer at EdgeVerve Systems, building banking workflows and conversational AI systems. I specialize in <span className="text-white font-semibold">React.js, TypeScript, and Agentic AI</span>, crafting intelligent, user-centric interfaces for complex financial workflows.
         </p>
         
         <p>

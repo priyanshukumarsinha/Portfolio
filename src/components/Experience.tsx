@@ -15,9 +15,9 @@ interface ExperienceItem {
 const experiences: ExperienceItem[] = [
   {
     company: "EdgeVerve Systems Limited",
-    role: "Product Engineer Intern",
-    period: "Feb 2025 – Present",
-    location: "Bangalore, India",
+    role: "Product Engineer",
+    period: "Feb 2026 – Present",
+    location: "Bangalore, India • Intern until July 2026, Product Engineer since August 2026",
     isCurrent: true,
     logo: "https://www.edgeverve.com/favicon.ico",
     highlights: [
