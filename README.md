@@ -16,7 +16,7 @@ React, TypeScript, Vite, Tailwind CSS and Motion. Deployed on Vercel.
 
 ## Run it
 
-You need Node.js 20 or later.
+You need Node.js 22.18 or later.
 
 ```bash
 npm install
@@ -28,7 +28,7 @@ npm run dev
 | To change | Edit |
 | --- | --- |
 | Work experience | `src/components/Experience.tsx` |
-| Projects | `src/data/projects.ts` |
+| Projects | `src/data/projects.ts`, with pictures in `public/projects` |
 | Mini apps | `public/mini-apps/` |
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |

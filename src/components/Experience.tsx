@@ -44,7 +44,7 @@ const experiences: ExperienceItem[] = [
 
 const Experience = () => {
   return (
-    <SectionContainer>
+    <SectionContainer id="experience">
       <HeadingDiv heading="Experience" />
       <div className="space-y-6">
         {experiences.map((exp, idx) => (

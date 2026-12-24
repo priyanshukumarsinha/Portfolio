@@ -6,7 +6,7 @@ import { projects } from '@/data/projects'
 
 const Projects = () => {
   return (
-    <SectionContainer>
+    <SectionContainer id="projects">
       <HeadingDiv
         heading="Featured Projects"
         moreTitle="View all"
@@ -17,9 +17,10 @@ const Projects = () => {
         {projects.map((project, idx) => (
           <motion.div
             key={project.title}
+            className="h-full"
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: idx * 0.08 }}
+            transition={{ duration: 0.4, delay: (idx % 2) * 0.08 }}
             viewport={{ once: true }}
           >
             <Card project={project} />
