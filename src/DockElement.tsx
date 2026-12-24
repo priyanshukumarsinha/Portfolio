@@ -43,7 +43,7 @@ const DATA = {
       },
         Projects: {
         name: "Projects",
-        url: "https://github.com/priyanshukumarsinha",
+        url: "#projects",
         icon: GoFileDirectory ,
       },
         Resume: {

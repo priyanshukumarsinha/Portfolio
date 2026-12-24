@@ -54,20 +54,20 @@ const NowPlaying = () => {
                 setError(false)
                 setLoading(false)
             } catch {
+                // Last.fm answers every later request the same way, so stop asking
+                clearInterval(interval)
                 setError(true)
                 setLoading(false)
             }
         }
 
-        fetchTrack()
-
-        // Refresh every 60 seconds
+        // Refresh every 20 seconds
         const interval = setInterval(fetchTrack, 20000)
+        fetchTrack()
         return () => clearInterval(interval)
     }, [LASTFM_USER, LASTFM_API_KEY])
 
     // Don't render if not configured
-    console.log(loading, error, track)
     if (loading || error || !track) return null
 
     return (

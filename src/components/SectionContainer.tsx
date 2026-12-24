@@ -1,10 +1,10 @@
 import { type ReactNode } from 'react'
 
-const SectionContainer = ({children}: {children: ReactNode}) => {
+const SectionContainer = ({children, id}: {children: ReactNode, id?: string}) => {
   return (
-    <div className='mb-16 md:mb-20'>
+    <section id={id} className='mb-16 md:mb-20 scroll-mt-8'>
         {children}
-    </div>
+    </section>
   )
 }
 
