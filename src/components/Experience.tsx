@@ -24,8 +24,7 @@ const experiences: ExperienceItem[] = [
       "Engineered banking workflows for Universal Banker using React.js and React Native supporting RM and Teller operations",
       "Prototyped conversational Ladder CD workflows with intent recognition and async UI orchestration",
       "Developed BFF workflows and mock service integrations for frontend-backend orchestration",
-      "Built AI-assisted workflows using LangChain, Langflow, and Agentic AI systems",
-      "Reverse-engineered FlowBuilder platform (Node-RED based) and authored technical documentation"
+      "Built AI-assisted workflows using LangChain, Langflow, and Agentic AI systems"
     ]
   },
 ]
