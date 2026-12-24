@@ -1,13 +1,6 @@
 import { motion } from 'motion/react'
 import { FiGithub } from 'react-icons/fi'
-
-interface Project {
-  title: string
-  description: string
-  imageUrl: string
-  link: string
-  tags: string[]
-}
+import type { Project } from '@/data/projects'
 
 const Card = ({ project }: { project?: Project }) => {
   if (project === undefined) return null
