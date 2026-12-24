@@ -26,7 +26,7 @@ const fallbackProjects: Project[] = [
     link: "https://github.com/priyanshukumarsinha/vichaar",
     imageUrl: vichaar,
     tags: ["React.js", "TypeScript", "Hono", "PostgreSQL"],
-    liveLink: "https://www.vichaar.0xpks.site/"
+    liveLink: "https://vichaar-rose.vercel.app/"
   },
   {
     title: "WebShield",

@@ -19,7 +19,7 @@ const getBlogs = async (): Promise<BlogProps[]> => {
     return data.slice(0, 3).map((blog: any) => ({
       title: blog.title,
       description: blog.description || (blog.body_markdown ? blog.body_markdown.slice(0, 80) + '...' : ''),
-      link: `https://repeat.0xpks.site/${blog.id}`,
+      link: `https://repeat-seven.vercel.app/${blog.id}`,
     }));
   } catch (error) {
     return [];

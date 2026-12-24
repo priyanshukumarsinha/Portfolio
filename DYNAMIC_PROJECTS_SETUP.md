@@ -242,7 +242,7 @@ If GitHub API is unavailable, the system automatically falls back to hardcoded p
     "WebSockets",
     "Tailwind CSS"
   ],
-  "liveUrl": "https://vichaar.0xpks.site",
+  "liveUrl": "https://vichaar-rose.vercel.app",
   "featured": true
 }
 ```
