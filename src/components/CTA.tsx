@@ -52,7 +52,7 @@ const CTA = () => {
             Let's Build Something Great
           </h2>
           <p className="text-base md:text-lg text-white/65 mb-6 max-w-xl">
-            I'm open to opportunities in frontend engineering, AI workflows, and product development. Let's connect!
+            Interested in frontend engineering, AI workflows or product development? Let's connect!
           </p>
           
           <div className="flex flex-wrap gap-3">

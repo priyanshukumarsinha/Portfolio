@@ -14,30 +14,30 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    company: "EdgeVerve Systems Limited (Infosys)",
+    company: "EdgeVerve Systems Limited (An Infosys Company)",
     role: "Product Engineer",
     period: "Aug 2026 – Present",
     location: "Bengaluru, India",
     isCurrent: true,
     logo: "https://www.edgeverve.com/favicon.ico",
     highlights: [
-      "Built and deployed a micro frontend proof of concept that runs several front-end builds in one application on a shared BFF server and SDK. Users keep their context when switching, which my earlier plugin version lost",
-      "Built an intent classification agent for the Finacle Universal Banker chatbot. It reads the prompt, user role and customer context, then picks the right AI agent, replacing hand-written routing rules",
-      "Built a RAG assistant on a Langflow based platform that answers from documentation, source code and solved Jira tickets, so other front-end teams can fix known issues without my team's help. Available to 100+ people",
-      "Updated the chatbot to the AG-UI streaming format and configured A2UI, where an agent describes a layout and the chat renders it with existing front-end components"
+      "Developed and deployed a micro frontend proof of concept integrating multiple front-end applications on a shared BFF server and SDK, preserving user context and eliminating the page reloads of an earlier plugin-based design",
+      "Developed an intent classification agent for the Finacle Universal Banker chatbot that routes requests to specialized AI agents based on prompt, user role and customer context, replacing hard-coded routing logic",
+      "Built a retrieval-augmented generation (RAG) assistant on a Langflow-based platform using documentation, source code and resolved Jira tickets, giving front-end teams of 100+ members self-service support",
+      "Migrated the chatbot to the AG-UI event-streaming protocol and integrated A2UI, enabling AI agents to present interactive interfaces using existing front-end components"
     ]
   },
   {
-    company: "EdgeVerve Systems Limited (Infosys)",
+    company: "EdgeVerve Systems Limited (An Infosys Company)",
     role: "Product Engineer Intern",
     period: "Feb 2026 – Jul 2026",
     location: "Bengaluru, India",
     isCurrent: false,
     logo: "https://www.edgeverve.com/favicon.ico",
     highlights: [
-      "Built a conversational AI agent for Ladder CDs and connected it to the React.js chat interface, replacing a scripted flow. It was used in product demos to banks",
-      "Wrote its server, which calculates APYs and splits a deposit across products. Each bank can add its own products and APIs",
-      "Moved the web chat out of the Universal Banker codebase into a standalone package, so chat updates are built, tested and released without rebuilding the main application"
+      "Developed a conversational AI agent for Ladder CDs and integrated it with the React.js chat interface, replacing a scripted workflow; showcased in product demonstrations to banks",
+      "Engineered the supporting backend service to calculate APYs and allocate deposits across products, with configurable products and APIs for each bank",
+      "Extracted the web chat from the Universal Banker codebase into a standalone package, enabling independent builds, testing and releases without rebuilding the host application"
     ]
   },
 ]

@@ -15,7 +15,7 @@ const achievements: Achievement[] = [
   {
     icon: <FaAward className="text-lg" />,
     title: "GEM Award - EdgeVerve Systems",
-    description: "Received the GEM award for my internship in 2026"
+    description: "Received the GEM Award for internship contributions in 2026"
   },
   {
     icon: <FaTrophy className="text-lg" />,
