@@ -16,7 +16,7 @@ const Intro = () => {
         </p>
         
         <p>
-          My current focus is engineering <span className="text-white font-semibold">conversational banking systems</span> for Universal Banker, where I design intent recognition flows, build BFF architectures, and prototype AI-assisted workflows using LangChain and Langflow. I'm passionate about bridging the gap between frontend elegance and backend complexity.
+          My current focus is <span className="text-white font-semibold">micro frontends and the AI agents behind a banking chatbot</span>. I recently built an agent that sends each request to the right AI agent, and a RAG assistant that helps front-end teams fix known issues themselves.
         </p>
         
         <p>

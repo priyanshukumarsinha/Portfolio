@@ -13,6 +13,11 @@ interface Achievement {
 
 const achievements: Achievement[] = [
   {
+    icon: <FaAward className="text-lg" />,
+    title: "GEM Award - EdgeVerve Systems",
+    description: "Received the GEM award for my internship in 2026"
+  },
+  {
     icon: <FaTrophy className="text-lg" />,
     title: "Top 5 Position - Hack-o-Rama 2024",
     description: "Secured top 5 among 35 teams in Hack-o-Rama 2024"
