@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clock | Mini apps</title>
+  <meta name="description" content="An analogue clock drawn on a canvas.">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="apps.css">
+</head>
+<body>
+  <main class="page">
+    <p><a href="index.html">← Mini apps</a></p>
+    <h1>Clock</h1>
+    <p class="lead" id="time"></p>
+    <canvas id="clock" class="clock" role="img" aria-labelledby="time"></canvas>
+    <p class="quiet section">The first version, from 2024 or earlier, is on <a href="https://github.com/priyanshukumarsinha/javascript_clock">GitHub</a>. This version stays sharp on every screen and moves all three hands smoothly.</p>
+  </main>
+  <script type="module">
+    import { anglesAt } from "./clock.js";
+
+    const canvas = document.getElementById("clock");
+    const words = document.getElementById("time");
+    const c = canvas.getContext("2d");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+    const hand = (angle, length, width, colour, tail = 0) => {
+      c.beginPath();
+      c.moveTo(-Math.sin(angle) * tail, Math.cos(angle) * tail);
+      c.lineTo(Math.sin(angle) * length, -Math.cos(angle) * length);
+      c.lineWidth = width;
+      c.strokeStyle = colour;
+      c.stroke();
+    };
+
+    const draw = () => {
+      const size = canvas.clientWidth;
+      const scale = devicePixelRatio || 1;
+      if (canvas.width !== Math.round(size * scale)) canvas.width = canvas.height = Math.round(size * scale);
+      const half = canvas.width / 2;
+      c.setTransform(half / 100, 0, 0, half / 100, half, half); // the middle is 0,0 and the edge is 100
+      c.clearRect(-100, -100, 200, 200);
+      c.lineCap = "round";
+
+      c.beginPath();
+      c.arc(0, 0, 97, 0, Math.PI * 2);
+      c.lineWidth = 1.5;
+      c.strokeStyle = "rgb(255 255 255 / 24%)";
+      c.stroke();
+
+      c.fillStyle = "rgb(255 255 255 / 72%)";
+      c.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      for (let hour = 1; hour <= 12; hour++) {
+        const angle = (hour * Math.PI) / 6;
+        c.fillText(hour, Math.sin(angle) * 82, -Math.cos(angle) * 82);
+      }
+
+      const now = new Date();
+      const { hour, minute, second } = anglesAt(now, !still.matches);
+      hand(hour, 45, 5, "#fff");
+      hand(minute, 66, 3, "#fff");
+      hand(second, 72, 1, "#22c55e", 14);
+      c.beginPath();
+      c.arc(0, 0, 3, 0, Math.PI * 2);
+      c.fillStyle = "#22c55e";
+      c.fill();
+
+      const text = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      if (words.textContent !== text) words.textContent = text;
+      if (still.matches) setTimeout(draw, 1000);
+      else requestAnimationFrame(draw);
+    };
+    draw();
+  </script>
+</body>
+</html>

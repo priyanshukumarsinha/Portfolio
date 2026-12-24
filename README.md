@@ -27,6 +27,7 @@ npm run dev
 | --- | --- |
 | Work experience | `src/components/Experience.tsx` |
 | Projects | `src/data/projects.ts` |
+| Mini apps | `public/mini-apps/` |
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |
 | Colours and theme | `src/index.css` |

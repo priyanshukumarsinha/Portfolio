@@ -14,14 +14,14 @@ interface BlogProps {
 const getBlogs = async (): Promise<BlogProps[]> => {
   try {
     const response = await fetch('https://dev.to/api/articles?username=priyanshukumarsinha');
-    const data = await response.json();
+    const data: { id: number; title: string; description?: string; body_markdown?: string }[] = await response.json();
 
-    return data.slice(0, 3).map((blog: any) => ({
+    return data.slice(0, 3).map((blog) => ({
       title: blog.title,
       description: blog.description || (blog.body_markdown ? blog.body_markdown.slice(0, 80) + '...' : ''),
       link: `https://repeat-seven.vercel.app/${blog.id}`,
     }));
-  } catch (error) {
+  } catch {
     return [];
   }
 };

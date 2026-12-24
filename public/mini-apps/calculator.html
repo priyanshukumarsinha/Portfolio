@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator | Mini apps</title>
+  <meta name="description" content="A calculator with brackets, powers and angles in degrees.">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="apps.css">
+</head>
+<body>
+  <main class="page">
+    <p><a href="index.html">← Mini apps</a></p>
+    <h1>Calculator</h1>
+    <div class="card calculator section">
+      <label class="field">Sum
+        <input id="sum" inputmode="text" autocomplete="off" spellcheck="false" placeholder="2 × (3 + 4)">
+      </label>
+      <p class="number" id="result" role="status">0</p>
+      <div id="keys" class="keys"></div>
+    </div>
+    <p class="quiet section">The first version, from 2024 or earlier, is on <a href="https://github.com/priyanshukumarsinha/javascript_calculator">GitHub</a>. This version reads the sum itself, where the first one ran it as code.</p>
+  </main>
+  <script type="module">
+    import { calculate, showNumber } from "./calculator.js";
+
+    const sum = document.getElementById("sum");
+    const result = document.getElementById("result");
+    const KEYS = ["C", "⌫", "(", ")", "÷", "7", "8", "9", "×", "sin", "4", "5", "6", "−", "cos", "1", "2", "3", "+", "tan", "0", ".", "%", "^", "√", "π", "log", "ln", "="];
+
+    // While typing, an unfinished sum shows nothing. The = key says what is wrong with it.
+    const work = (final) => {
+      if (!sum.value.trim()) return void (result.textContent = "0");
+      try {
+        const answer = showNumber(calculate(sum.value));
+        result.textContent = answer;
+        if (final) sum.value = answer;
+      } catch (error) {
+        result.textContent = final ? error.message : "";
+      }
+    };
+
+    const press = (key) => {
+      if (key === "=") return work(true);
+      if (key === "C") sum.value = "";
+      else if (key === "⌫") sum.value = sum.value.replace(/(sin\(|cos\(|tan\(|log\(|ln\(|√\(|.)$/u, "");
+      else sum.value += /^(sin|cos|tan|log|ln|√)$/.test(key) ? `${key}(` : key;
+      work(false);
+    };
+
+    const NAMES = { "⌫": "Delete", C: "Clear", "÷": "Divide", "×": "Multiply", "−": "Minus", "+": "Plus", "√": "Square root", "^": "Power", "=": "Equals" };
+    for (const key of KEYS) {
+      const button = document.createElement("button");
+      button.className = key === "=" ? "button equals" : "button quiet";
+      button.textContent = key;
+      if (NAMES[key]) button.setAttribute("aria-label", NAMES[key]);
+      button.addEventListener("click", () => press(key));
+      document.getElementById("keys").append(button);
+    }
+    sum.addEventListener("input", () => work(false));
+    sum.addEventListener("keydown", (e) => e.key === "Enter" && work(true));
+  </script>
+</body>
+</html>

@@ -53,7 +53,7 @@ const NowPlaying = () => {
                 setTrack(trackData)
                 setError(false)
                 setLoading(false)
-            } catch (err) {
+            } catch {
                 setError(true)
                 setLoading(false)
             }
