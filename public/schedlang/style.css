@@ -80,10 +80,9 @@ main{min-height:calc(100vh - 57px)}
 .pages svg{grid-area:1/2/3/3;width:28px;stroke:var(--ink);stroke-width:2.5;fill:none;transition:transform .2s}
 .pages a:hover svg{transform:translateX(6px)}
 .pages a:hover b{text-decoration:underline;text-decoration-thickness:2px}
-.duo{margin-top:clamp(56px,7vw,88px);display:grid;gap:clamp(56px,7vw,88px);margin-inline-end:calc(-1*max(6vw,22px));--h:clamp(40px,6vw,60px)}
+.duo{margin-top:clamp(56px,7vw,88px);display:grid;gap:clamp(56px,7vw,88px);--h:clamp(40px,6vw,60px)}
 .duo h2{font-size:20px;letter-spacing:-.01em;margin-bottom:20px}
 .duo h2 span{font-weight:500;color:var(--mute)}
-@media(min-width:1228px){.duo{margin-inline-end:calc((1080px - 100vw)/2)}}
 .lab{display:grid;gap:56px;margin-top:40px}
 @media(min-width:940px){.lab{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}}
 .edit{display:grid;grid-template-columns:44px minmax(0,1fr);background:#0b3040;border-radius:6px;overflow:hidden}

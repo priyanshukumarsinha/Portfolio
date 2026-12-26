@@ -23,11 +23,11 @@ function gantt(tasks, slots, to, extra = {}) {
   return `<div class="gantt">${rows}<div class="axis">${axis}</div>${extra.now === undefined ? '' : `<div style="position:absolute;inset:0 0 0 var(--names,78px);pointer-events:none"><div class="clock" style="left:${x(extra.now)}"></div></div>`}</div>`;
 }
 
-// ---- Home page: the first 16 units of the real answer
+// ---- Home page: the first 15 units of the real answer
 {
   const P = missed.plans.priority, D = missed.plans.deadline, due = [{ task: 1, at: 7 }];
-  $('duo').innerHTML = `<div><h2>Highest priority first <span class="hot" style="color:var(--hot-text)">motor was due at 7 and finishes at 8</span></h2>${gantt(missed.tasks, P.slots, 16, { due })}</div>
-  <div><h2>Earliest deadline first <span>the same tasks, and nobody is late</span></h2>${gantt(missed.tasks, D.slots, 16, { due })}</div>`;
+  $('duo').innerHTML = `<div><h2>Highest priority first <span class="hot" style="color:var(--hot-text)">motor was due at 7 and finishes at 8</span></h2>${gantt(missed.tasks, P.slots, 15, { due })}</div>
+  <div><h2>Earliest deadline first <span>the same tasks, and nobody is late</span></h2>${gantt(missed.tasks, D.slots, 15, { due })}</div>`;
   $('mini').innerHTML = gantt(missed.tasks, P.slots, 12).replace(/<b title[^/]*<\/b>/g, '<b></b>');
   const xy = read(OUTPUT.pattern).tasks, one = read(OUTPUT.pattern).plans.deadline.slots;
   $('pattern').innerHTML = gantt(xy, [...one, ...one.map(s => ({ ...s, start: s.start + 6, end: s.end + 6, deadline: s.deadline + 6, run: s.run + 6 / xy[s.task].period, again: true }))], 12, { now: 6 });
