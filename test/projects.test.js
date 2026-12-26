@@ -7,6 +7,7 @@ test('projects: every picture and page on this site exists', () => {
   const playground = readFileSync('src/playground/languages.ts', 'utf8')
   for (const { title, imageUrl, action } of projects) {
     if (imageUrl.startsWith('/')) assert.ok(existsSync(`public${imageUrl}`), `${title}: ${imageUrl}`)
+    if (action?.href.endsWith('.html')) assert.ok(existsSync(`public${action.href}`), `${title}: ${action.href}`)
     if (action?.href.startsWith('/playground/#')) assert.ok(playground.includes(`id: '${action.href.split('#')[1]}'`), `${title}: ${action.href}`)
   }
 })

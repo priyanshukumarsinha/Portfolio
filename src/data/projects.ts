@@ -26,7 +26,6 @@ export const projects: Project[] = [
     details: [
       'The site is React and TypeScript on Vercel. The API is Hono on Cloudflare Workers, with Prisma and PostgreSQL.',
       'Posts are saved as blocks of data from Editor.js, not as one piece of HTML.',
-      'In review: version 1, with search, drafts, saved posts and answers to questions from published posts, with sources.',
     ],
     link: repo('Vichaar'),
     imageUrl: image('Vichaar'),
@@ -45,7 +44,7 @@ export const projects: Project[] = [
     link: repo('SchedLang'),
     imageUrl: image('SchedLang'),
     tags: ['C++', 'Compiler Design', 'Scheduling'],
-    action: { label: 'Try it', href: '/playground/#schedlang' },
+    action: { label: 'Try it', href: '/schedlang/index.html' },
   },
   {
     title: 'HTTP Server',
