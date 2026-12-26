@@ -44,9 +44,14 @@ button,.btn,select{font:600 16px/1.2 Inter,sans-serif;min-height:44px;padding:11
 <body>
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{display:flex;gap:22px;align-items:center;overflow-x:auto;padding:0 max(5vw,16px);max-width:none;scrollbar-width:none}
-nav a{flex:none;padding:13px 0;text-decoration:none;font-size:15px}@media(max-width:600px){nav .in{gap:17px}nav a{font-size:14px}}nav a:hover{text-decoration:underline}
-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}nav a:first-child{font:700 20px "Space Grotesk",sans-serif;margin-inline-end:auto}
+nav .in{display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px);max-width:none;min-height:56px}
+nav a{text-decoration:none;font-size:15px;padding:13px 0}nav a:hover{text-decoration:underline}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+nav .brand{font:700 20px "Space Grotesk",sans-serif}#links{display:flex;gap:22px}
+#menu{display:none;border:0;width:48px;height:48px;padding:12px;margin-inline-end:-12px}#menu svg{display:block;width:24px;height:24px;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+#menu path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+#menu[aria-expanded=true] .t{transform:translateY(6px) rotate(45deg)}#menu[aria-expanded=true] .m{opacity:0}#menu[aria-expanded=true] .b{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:700px){#menu{display:block}#links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:4px max(5vw,16px) 12px;box-shadow:0 14px 24px rgb(0 0 0/.16)}
+#links.open{display:flex}#links a{font-size:18px;padding:14px 0;border-top:1px solid var(--line)}#links a:first-child{border:0}}
 .hero{padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
 .hero p{font-size:clamp(17px,1.9vw,20px);max-width:58ch}
 .hero .bar{margin-top:22px}
@@ -54,7 +59,9 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}nav 
 .duo h2{font-size:20px;letter-spacing:-.01em;margin-bottom:10px}.duo h2 span{font-weight:500;color:var(--mute)}
 @media(min-width:1300px){.duo{margin-inline-end:calc((1180px - 100vw)/2)}}
 </style>
-<nav aria-label="Sections"><div class="in"><a href="#top">SchedLang</a><a href="#try">Try it</a><a href="#how">How it works</a><a href="#uses">Use cases</a><a href="#docs">Docs</a><a href="https://github.com/priyanshukumarsinha/SchedLang">GitHub</a></div></nav>
+<nav aria-label="Main"><div class="in"><a class="brand" href="#top">SchedLang</a>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M3 6H21"/><path class="m" d="M3 12H21"/><path class="b" d="M3 18H21"/></svg></button>
+<div id="links"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#uses">Use cases</a><a href="#docs">Docs</a><a href="https://github.com/priyanshukumarsinha/SchedLang">GitHub</a></div></div></nav>
 <main id="home"><header class="band hero" id="top"><div class="in">
 <h1>Find out which task will be late</h1>
 <p>SchedLang is a small language for real-time tasks. Write down each task's priority, deadline and duration, and it shows when each one runs and whether any deadline is missed.</p>
@@ -875,6 +882,16 @@ function player(figure, frames, draw, ms) {
     pick.dispatchEvent(new Event('change'));
     $('try').scrollIntoView();
   });
+}
+
+// ---- The menu on phones
+{
+  const button = $('menu'), links = $('links');
+  const open = yes => { links.classList.toggle('open', yes); button.setAttribute('aria-expanded', yes); };
+  button.onclick = () => open(button.getAttribute('aria-expanded') !== 'true');
+  // Any tap outside closes it, and so does choosing a link
+  document.addEventListener('click', e => { if (!button.contains(e.target) && (!links.contains(e.target) || e.target.closest('a'))) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { open(false); button.focus(); } });
 }
 
 // ---- Two pages in one file: home and docs
