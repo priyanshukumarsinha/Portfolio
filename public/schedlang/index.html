@@ -41,7 +41,7 @@
 <figure><div><h3>Text</h3><p>What you write. To the program, it is only a row of letters.</p></div><div class="pic mono code">task motor {<br>&nbsp;&nbsp;priority = 1;<br>&nbsp;&nbsp;deadline = 7;<br>}</div></figure>
 <figure><div><h3>Tokens</h3><p>The lexer groups letters into words, numbers and symbols.</p></div><div class="pic"><div class="queue"><span class="chip">task</span><span class="chip">motor</span><span class="chip">{</span><span class="chip">priority</span><span class="chip">=</span><span class="chip">1</span></div></div></figure>
 <figure><div><h3>Tree</h3><p>The parser checks the order of the words and files them under each task.</p></div><div class="pic"><svg viewBox="0 0 200 118" aria-hidden="true"><path d="M100 24 L45 80 M100 24 L155 80" stroke="var(--ink)" stroke-width="2"/><rect x="62" y="6" width="76" height="32" rx="5" fill="var(--block)"/><text class="m" x="100" y="27" text-anchor="middle" style="fill:var(--on)">motor</text><rect x="2" y="74" width="92" height="32" rx="5" fill="var(--panel)"/><text class="m" x="48" y="95" text-anchor="middle">priority 1</text><rect x="106" y="74" width="92" height="32" rx="5" fill="var(--panel)"/><text class="m" x="152" y="95" text-anchor="middle">deadline 7</text></svg></div></figure>
-<figure><div><h3>Timeline</h3><p>The scheduler follows the clock and writes down who had the processor.</p></div><div class="pic" id="mini" style="--names:0px;--h:46px"></div></figure>
+<figure><div><h3>Timeline</h3><p>The scheduler follows the clock and writes down who had the processor.</p></div><div class="pic" id="mini" style="--names:0px;--h:24px"></div></figure>
 </div>
 
 <div class="step"><div><h3>The lexer turns letters into tokens</h3>

@@ -120,16 +120,20 @@ figcaption{font-size:15px;line-height:1.5;color:var(--mute);margin-top:16px}
 .chip.new{animation:pop .3s ease-out}
 .chip.next{background:var(--hot);color:#2a0013}
 .chip.done{opacity:.3}
-.flow{display:grid;gap:clamp(28px,4vw,48px);margin-top:clamp(56px,8vw,104px)}
-.flow figure{display:grid;gap:36px;padding:clamp(32px,6vw,80px) clamp(24px,6vw,80px)}
-.flow .pic{min-height:150px;display:grid;align-content:center;order:-1}
-.flow .code{font-size:clamp(17px,2vw,21px);line-height:1.75}
-.flow .chip{font-size:17px;padding:10px 14px}
-.flow .queue{gap:12px;max-width:290px}
-.flow .pic svg{max-width:340px;margin:0}
-.flow p{margin-top:14px;max-width:34ch}
-@media(min-width:760px){.flow figure{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
-.flow .pic{order:1}}
+.flow{display:grid;gap:14px;margin-top:clamp(36px,5vw,64px)}
+.flow figure{display:grid;gap:16px;padding:20px}
+.flow h3{font-size:20px}
+.flow p{font-size:15.5px;line-height:1.5;margin-top:6px;max-width:36ch}
+.flow .pic{display:grid;align-content:center}
+.flow .code{font-size:14px;line-height:1.55}
+.flow .chip{font-size:13px;padding:6px 8px}
+.flow .queue{gap:6px}
+.flow .pic svg{max-width:210px;margin:0}
+@media(min-width:760px){.flow{gap:18px}
+.flow figure{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:30px 44px}
+.flow .code{font-size:16px}
+.flow .chip{font-size:15px;padding:8px 11px}
+.flow .pic svg{max-width:240px}}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;min-height:38px}
 .stack code{border:1.5px solid var(--line);border-radius:5px;padding:5px 9px;font-size:14px}
 .stack code.on{border-color:var(--hot);background:var(--hot);color:#2a0013}
