@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["bom1"],
-  "functions": {
-    "api/schedlang.js": { "includeFiles": "server/schedlang-linux", "maxDuration": 10 }
-  }
+  "redirects": [
+    { "source": "/schedlang/:path*", "destination": "https://schedlang.vercel.app/" }
+  ]
 }

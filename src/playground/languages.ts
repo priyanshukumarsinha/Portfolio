@@ -23,69 +23,6 @@ export interface Language {
 
 export const languages: Language[] = [
   {
-    id: 'schedlang',
-    name: 'SchedLang',
-    summary:
-      'Describe tasks with a priority and a deadline. It works out when each one runs, by priority and by earliest deadline, and shows which ones are late.',
-    views: [{ name: 'Schedule', options: [] }],
-    examples: [
-      {
-        name: 'A missed deadline',
-        code: `# Two repeating tasks on one processor.
-# Which method meets every deadline?
-
-task sensor {
-    priority = 2;
-    duration = 2;
-    deadline = 5;
-    period = 5;
-}
-
-task motor {
-    priority = 1;
-    duration = 4;
-    deadline = 7;
-    period = 7;
-}
-`,
-      },
-      {
-        name: 'Robot',
-        code: `# The camera starts a little later than the rest.
-
-task motor {
-    priority = 3;
-    duration = 5;
-    deadline = 20;
-    period = 20;
-}
-
-task camera {
-    priority = 2;
-    duration = 10;
-    deadline = 40;
-    period = 40;
-    start = 5;
-}
-
-task report {
-    priority = 1;
-    duration = 12;
-    deadline = 80;
-}
-`,
-      },
-      {
-        name: 'With a mistake',
-        code: `task motor {
-    priority = 3
-    deadline = 20;
-}
-`,
-      },
-    ],
-  },
-  {
     id: 'autolang',
     name: 'AutoLang',
     summary:
