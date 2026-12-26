@@ -26,7 +26,6 @@ export const projects: Project[] = [
     details: [
       'The site is React and TypeScript on Vercel. The API is Hono on Cloudflare Workers, with Prisma and PostgreSQL.',
       'Posts are saved as blocks of data from Editor.js, not as one piece of HTML.',
-      'In review: version 1, with search, drafts, saved posts and answers to questions from published posts, with sources.',
     ],
     link: repo('Vichaar'),
     imageUrl: image('Vichaar'),
