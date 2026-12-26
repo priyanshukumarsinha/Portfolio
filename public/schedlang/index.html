@@ -139,7 +139,7 @@ figcaption{font-size:15px;line-height:1.5;color:var(--mute);margin-top:16px}
 <div id="cases"></div></div></section>
 </main>
 <main id="docspage"><header class="band" id="docs" style="padding-bottom:0"><div class="in"><h1>Documentation</h1><p>How to install SchedLang, write a program, and read the answer.</p>
-<p class="toc"><a href="#install">Install</a><a href="#language">The language</a><a href="#detail">How it decides</a><a href="#tests">Tests</a><a href="#limits">Limits</a></p></div></header>
+<p class="toc"><a href="#install">Install</a><a href="#docker">Docker</a><a href="#licence">Licence</a><a href="#language">The language</a><a href="#detail">How it decides</a><a href="#tests">Tests</a><a href="#limits">Limits</a></p></div></header>
 <style>
 table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}th,td{text-align:start;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}thead th{font-family:"Space Grotesk",sans-serif;font-size:17px}
 tbody th{font-weight:600}th code{white-space:nowrap}@media(max-width:600px){table{font-size:14px;line-height:1.45}th,td{padding-inline-end:10px}}
@@ -154,9 +154,17 @@ tbody th{font-weight:600}th code{white-space:nowrap}@media(max-width:600px){tabl
 cd SchedLang
 make
 ./build/schedlang examples/missed.slang
-make test</pre></div><div class="bar" style="margin-top:12px"><button id="copy">Copy the commands</button><span id="copied" class="small" role="status"></span></div></div>
+make test</pre></div><div class="bar" style="margin-top:12px"><button data-copy="cmds">Copy the commands</button><span class="small" role="status"></span></div></div>
 <div><h3>What is in the repository</h3><table style="margin-top:10px"><tbody>
-<tr><th><code>lexer/</code></th><td>Letters to tokens, with line and column</td></tr><tr><th><code>parser/</code></th><td>Grammar, syntax tree and rule checks</td></tr><tr><th><code>scheduler/</code></th><td>The clock, the two methods and the late runs</td></tr><tr><th><code>examples/</code></th><td>Three programs to start from</td></tr><tr><th><code>tests/</code></th><td>Every check on this page</td></tr></tbody></table></div></div>
+<tr><th><code>lexer/</code></th><td>Letters to tokens, with line and column</td></tr><tr><th><code>parser/</code></th><td>Grammar, syntax tree and rule checks</td></tr><tr><th><code>scheduler/</code></th><td>The clock, the two methods and the late runs</td></tr><tr><th><code>examples/</code></th><td>Three programs to start from</td></tr><tr><th><code>tests/</code></th><td>Every check on this page</td></tr><tr><th><code>Dockerfile</code></th><td>Builds a small image that runs SchedLang</td></tr></tbody></table></div></div>
+<div class="two" style="margin-top:56px"><div id="docker"><h3>Or use Docker</h3><p>No compiler needed. The first run shows an example. The second one runs your own file from the folder you are in.</p>
+<div class="codebox"><pre id="dcmds">git clone https://github.com/priyanshukumarsinha/SchedLang.git
+cd SchedLang
+docker build -t schedlang .
+docker run --rm schedlang
+docker run --rm -v "$PWD:/work:ro" schedlang my-tasks.slang</pre></div><div class="bar" style="margin-top:12px"><button data-copy="dcmds">Copy the commands</button><a class="btn" href="https://github.com/priyanshukumarsinha/SchedLang/blob/main/Dockerfile">See the Dockerfile</a><span class="small" role="status"></span></div></div>
+<div id="licence"><h3>Licence</h3><p>SchedLang is open source under the <a href="https://github.com/priyanshukumarsinha/SchedLang/blob/main/LICENSE">MIT licence</a>, copyright 2025 Priyanshu Kumar Sinha.</p><p>You may use, copy, change and share it, also in paid work, as long as you keep the copyright and licence text with it. It comes without any warranty.</p>
+<p class="small mute">The fonts on this site are Space Grotesk, Inter and JetBrains Mono, all under the SIL Open Font License.</p></div></div>
 </div></section>
 <section class="band white" id="language"><div class="in">
 <h2>The language</h2>
@@ -239,7 +247,7 @@ task <mark>motor</mark> { … }</pre><p class="small" style="margin:0"><b>Same n
 <table style="margin-top:14px"><tbody><tr><td>It plans for one processor.</td></tr><tr><td>Switching between tasks is counted as free.</td></tr><tr><td>Tasks do not wait for each other or share anything.</td></tr><tr><td>It is for learning and planning on paper. It does not control real tasks.</td></tr></tbody></table></div>
 <div><h2>Why a language?</h2><p>A JSON file could hold the same numbers. SchedLang is a language because it is a project for learning how compilers work, written from scratch without a parser generator.</p><p>It is in C++ to build every part by hand, with full control over memory. Speed was not the reason: a program this small finishes in a blink in any language.</p><p>There is one practical gain over JSON: when something is wrong, it tells you the line.</p></div></div></section>
 </main>
-<footer class="band deep" style="padding-block:44px"><div class="in bar" style="justify-content:space-between;gap:18px 40px"><div><b style="font:700 22px 'Space Grotesk',sans-serif">SchedLang</b><br><span class="mute small">Lexer, parser and scheduler: a project by Priyanshu Kumar Sinha.<br>Website front end: made with Claude. MIT licence.</span></div>
+<footer class="band deep" style="padding-block:44px"><div class="in bar" style="justify-content:space-between;gap:18px 40px"><div><b style="font:700 22px 'Space Grotesk',sans-serif">SchedLang</b><br><span class="mute small">Lexer, parser and scheduler: a project by Priyanshu Kumar Sinha.<br>Website front end: made with Claude. <a href="#licence">MIT licence</a>.</span></div>
 <div class="bar" style="gap:6px 24px"><a href="https://github.com/priyanshukumarsinha/SchedLang">Source code</a><a href="https://github.com/priyanshukumarsinha/SchedLang/blob/main/docs/LANGUAGE.md">Language guide</a><a href="https://priyanshukumarsinha.vercel.app">Portfolio</a><a href="https://www.linkedin.com/in/priyanshukumarsinha">LinkedIn</a></div></div></footer>
 <script id="engine">
 // The same steps as the C++ program: lexer, parser, rule checks, scheduler.
@@ -884,9 +892,10 @@ function player(figure, frames, draw, ms) {
   show();
 }
 
-$('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('cmds').textContent); $('copied').textContent = 'Copied'; }
-  catch { $('copied').textContent = 'Could not copy. Select the text instead.'; }
+for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => {
+  const note = b.parentElement.querySelector('[role=status]');
+  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); note.textContent = 'Copied'; }
+  catch { note.textContent = 'Could not copy. Select the text instead.'; }
 };
 }
 </script>
