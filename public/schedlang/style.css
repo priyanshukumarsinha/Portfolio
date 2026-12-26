@@ -128,11 +128,12 @@ figcaption{font-size:15px;line-height:1.5;color:var(--mute);margin-top:16px}
 .flow .chip{font-size:13px;padding:6px 8px}
 .flow .queue{gap:6px}
 .flow .pic svg{max-width:210px;margin:0}
-@media(min-width:760px){.flow{gap:18px}
-.flow figure{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:30px 44px}
+@media(min-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.flow figure{grid-template-rows:auto 1fr;gap:28px;padding:32px}
+.flow .pic{min-height:128px}
 .flow .code{font-size:16px}
-.flow .chip{font-size:15px;padding:8px 11px}
-.flow .pic svg{max-width:240px}}
+.flow .chip{font-size:14.5px;padding:8px 10px}
+.flow .pic svg{max-width:230px}}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;min-height:38px}
 .stack code{border:1.5px solid var(--line);border-radius:5px;padding:5px 9px;font-size:14px}
 .stack code.on{border-color:var(--hot);background:var(--hot);color:#2a0013}
