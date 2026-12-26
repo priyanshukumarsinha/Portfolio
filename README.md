@@ -32,11 +32,23 @@ npm run dev
 | Work experience | `src/components/Experience.tsx` |
 | Projects | `src/data/projects.ts`, with pictures in `public/projects` |
 | Mini apps | `public/mini-apps/` |
-| SchedLang's page | `public/schedlang/index.html` |
+| SchedLang's page | `public/schedlang/` |
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |
 | Colours and theme | `src/index.css` |
 | Playground examples and texts | `src/playground/languages.ts` |
+
+## How SchedLang's editor runs a program
+
+The page sends the program to `api/schedlang.js`, a Vercel function. It runs `server/schedlang-linux`, the C++ program from the [SchedLang repository](https://github.com/priyanshukumarsinha/SchedLang), and sends back what it printed. A program can have 20,000 letters and run for 3 seconds. Nothing is saved.
+
+After changing SchedLang, take the new program out of its Docker image:
+
+```bash
+server/get-schedlang.sh <folder of the SchedLang repository>
+```
+
+`npm run dev` does not run the function. Use `npx vercel dev` for that.
 
 ## Update a language in the playground
 
