@@ -326,7 +326,7 @@ function player(figure, frames, draw, ms) {
     // Keep the height the same in every version, so that the page does not jump
     box.querySelector('pre').style.minHeight = Math.max(...c.films.map(f => f[3].split('\n').length)) * 1.8 + 'em';
     box.querySelector('.time').style.minHeight = Math.max(...c.films.map(f => read(OUTPUT[f[1]]).tasks.length)) * 38 + 20 + 'px';
-    let v = 0, t = 0, last = 0, playing = false, started = false, wait = 0, tasks, plan, blocks;
+    let v = 0, t = 0, last = 0, playing = false, started = false, wait = 0, tour = true, tasks, plan, blocks;
     const open = n => {
       v = n; t = 0; wait = 0;
       const answer = read(OUTPUT[c.films[v][1]]);
@@ -344,19 +344,22 @@ function player(figure, frames, draw, ms) {
       const line = c.films[v][4].filter(s => s[0] <= t + .001).pop()[1], bad = line[0] === '!';
       if (say.textContent !== line.slice(+bad)) { say.textContent = line.slice(+bad); say.classList.toggle('hot', bad); }
     };
-    const label = () => go.textContent = playing ? 'Pause' : v === c.films.length - 1 && t >= c.to ? 'Play again' : 'Play';
+    // The first time, the versions play one after the other. Once someone picks one, it stays on that one
+    const isLast = () => !tour || v === c.films.length - 1;
+    const label = () => go.textContent = playing ? 'Pause' : isLast() && t >= c.to ? 'Play again' : 'Play';
     const frame = time => {
       if (!playing) return;
       const dt = Math.min(.05, Math.max(0, time - last) / 1000); last = time; // the first frame can carry an earlier time
       if (t < c.to) t = Math.min(c.to, t + dt * c.to / 8);
-      else if ((wait += dt) > 2.2) { if (v < c.films.length - 1) open(v + 1); else { playing = false; label(); } }
+      else if (isLast()) { playing = false; label(); }
+      else if ((wait += dt) > 2.2) open(v + 1);
       draw();
       requestAnimationFrame(frame);
     };
     const play = () => { started = true; if (playing) return; playing = true; last = performance.now(); label(); requestAnimationFrame(frame); };
     const pause = () => { playing = false; label(); };
-    tabs.forEach((b, k) => b.onclick = () => { open(k); if (still) { t = c.to; started = true; draw(); label(); } else { draw(); play(); } });
-    go.onclick = () => { if (playing) return pause(); if (t >= c.to) open(v === c.films.length - 1 ? 0 : v); play(); };
+    tabs.forEach((b, k) => b.onclick = () => { tour = false; open(k); if (still) { t = c.to; started = true; draw(); label(); } else { draw(); play(); } });
+    go.onclick = () => { if (playing) return pause(); if (t >= c.to) { tour = false; open(v); } play(); };
     open(0);
     if (still) t = c.to;
     draw(); label();
