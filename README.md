@@ -10,6 +10,8 @@ Experience, featured projects, latest articles from dev.to, tech stack, achievem
 
 The [playground](https://priyanshukumarsinha.vercel.app/playground/) runs SchedLang, AutoLang, SignalLang and SensorLang in the visitor's browser. No server is involved.
 
+[SchedLang](https://priyanshukumarsinha.vercel.app/schedlang/index.html) has its own page, with an editor, animations and documentation.
+
 ## Built with
 
 React, TypeScript, Vite, Tailwind CSS and Motion. Deployed on Vercel.
@@ -30,6 +32,7 @@ npm run dev
 | Work experience | `src/components/Experience.tsx` |
 | Projects | `src/data/projects.ts`, with pictures in `public/projects` |
 | Mini apps | `public/mini-apps/` |
+| SchedLang's page | `public/schedlang/index.html` |
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |
 | Colours and theme | `src/index.css` |
