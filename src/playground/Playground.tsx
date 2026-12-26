@@ -201,7 +201,7 @@ const Playground = () => {
           <a href="/" className={`self-start rounded text-sm text-white/70 underline underline-offset-4 hover:text-white ${focus}`}>
             Priyanshu Kumar Sinha
           </a>
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Try my four small languages</h1>
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Try my three small languages</h1>
           <p className="max-w-2xl text-white/70">
             They are written in C++, to learn how compilers work. Change a program and run it. Everything happens in
             your browser, and nothing you type is sent anywhere.

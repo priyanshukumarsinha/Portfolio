@@ -1,6 +1,6 @@
 #!/bin/bash
-# Compiles the four languages for the browser, into public/playground.
-# Usage: playground/build-languages.sh <folder that holds the four repositories>
+# Compiles the three languages for the browser, into public/playground.
+# Usage: playground/build-languages.sh <folder that holds the three repositories>
 # Needs Emscripten: https://emscripten.org/docs/getting_started/downloads.html
 set -e
 repos=$(cd "$1" && pwd)
@@ -17,7 +17,6 @@ build() {
         -sALLOW_MEMORY_GROWTH -sFORCE_FILESYSTEM -sEXPORTED_RUNTIME_METHODS=ccall,FS
 }
 
-build schedlang SchedLang
 build autolang AutoLang
 build signallang SignalLang
 build sensorlang SensorLang

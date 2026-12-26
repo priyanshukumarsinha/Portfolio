@@ -44,7 +44,7 @@ export const projects: Project[] = [
     link: repo('SchedLang'),
     imageUrl: image('SchedLang'),
     tags: ['C++', 'Compiler Design', 'Scheduling'],
-    action: { label: 'Try it', href: '/schedlang/index.html' },
+    action: { label: 'Try it', href: 'https://schedlang.vercel.app/' },
   },
   {
     title: 'HTTP Server',
