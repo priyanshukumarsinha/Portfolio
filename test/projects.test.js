@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { matches, projects } from '../src/data/projects.ts'
+import { posts } from '../src/data/linkedin.ts'
 import { otherArticles, writingAbout } from '../src/data/writing.ts'
 
 test('projects: every picture and page on this site exists', () => {
@@ -46,4 +47,19 @@ test('projects: writing is matched by the name of the project', () => {
   assert.ok(!matches(find('AutoLang'), 'autolanguage'))
   assert.ok(writingAbout(find('WebShield')).some(({ from }) => from === 'Article'))
   assert.ok(otherArticles(find('WebShield'), 3).every(({ title }) => !title.includes('WebShield')))
+})
+
+test('LinkedIn: every post can be read and opened, newest first', () => {
+  const slugs = projects.map(({ slug }) => slug)
+  posts.forEach(({ title, text, date, href, projects: named }, index) => {
+    assert.ok(title && title.length <= 111, title)
+    assert.ok(text.length <= 181, title)
+    // no bold or italic letters from Unicode. The dots of a shortened text are fine
+    const words = `${title}${text}`.replaceAll('…', '')
+    assert.equal(words, words.normalize('NFKC'), title)
+    assert.doesNotMatch(`${title}${text}`, /<[a-z]|&[a-z]+;/i, title)
+    assert.match(href, /^https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:\d+\/$/, title)
+    assert.ok(!index || date <= posts[index - 1].date, title)
+    assert.ok(named.every((slug) => slugs.includes(slug)), title)
+  })
 })
