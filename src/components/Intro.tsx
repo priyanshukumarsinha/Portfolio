@@ -1,7 +1,8 @@
 import { motion } from 'motion/react'
 import SectionContainer from './SectionContainer'
 
-const line = 'I design and build banking interfaces and the agentic AI systems behind them.'
+const line = 'I design and build Agentic AI systems and interfaces for banks.'
+const highlight = ['Agentic', 'AI']
 
 const focus = [
   { name: 'Micro frontends', tools: 'React, TypeScript, BFF' },
@@ -21,7 +22,11 @@ const Intro = () => {
         viewport={{ once: true, amount: 0.5 }}
       >
         {line.split(' ').map((word, index) => (
-          <motion.span key={index} variants={{ hidden: { opacity: 0.2 }, shown: { opacity: 1 } }}>
+          <motion.span
+            key={index}
+            className={highlight.includes(word) ? 'font-semibold text-green-400' : undefined}
+            variants={{ hidden: { opacity: 0.2 }, shown: { opacity: 1 } }}
+          >
             {word}{' '}
           </motion.span>
         ))}

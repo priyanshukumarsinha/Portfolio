@@ -28,9 +28,10 @@ test('projects: each one says how it works, and links to its code', () => {
 
 test('projects: every page has its video and its repository', () => {
   assert.equal(new Set(projects.map(({ slug }) => slug)).size, projects.length)
-  for (const { slug, title } of projects) {
+  for (const { slug, title, imageUrl } of projects) {
     assert.match(slug, /^[a-z]+(-[a-z]+)*$/, title)
     assert.ok(existsSync(`public/videos/${slug}.mp4`), title)
+    assert.ok(imageUrl.startsWith('/') && existsSync(`public${imageUrl}`), title)
     const { tree, commits, languages, readme } = JSON.parse(readFileSync(`public/repos/${slug}.json`, 'utf8'))
     assert.ok(tree.count > 0 && languages.length > 0, title)
     assert.ok(commits.length > 0, title)
