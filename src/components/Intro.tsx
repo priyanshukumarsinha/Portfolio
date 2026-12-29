@@ -5,9 +5,8 @@ const line = 'I design and build Agentic AI systems and interfaces for banks.'
 const highlight = ['Agentic', 'AI']
 
 const focus = [
+  { name: 'Micro frontends', tools: 'React, TypeScript, BFF' },
   { name: 'Agentic AI', tools: 'LangChain, Langflow, RAG' },
-  { name: 'Agent interfaces', tools: 'AG-UI, A2UI, React' },
-  { name: 'Micro frontends', tools: 'TypeScript, BFF, shared SDK' },
   { name: 'Compilers', tools: 'C++, parsing, scheduling' },
 ]
 
