@@ -1,123 +1,101 @@
-import SectionContainer from './SectionContainer'
-import HeadingDiv from './HeadingDiv'
 import { motion } from 'motion/react'
+import { BookOpenText, Calculator, LayoutGrid, MessageSquareText, Package, Radio, Waypoints, type LucideIcon } from 'lucide-react'
+import HeadingDiv from './HeadingDiv'
+import SectionContainer from './SectionContainer'
 
-interface ExperienceItem {
-  company: string
+interface Job {
   role: string
   period: string
-  location: string
-  highlights: string[]
-  isCurrent: boolean
-  logo?: string
+  isCurrent?: boolean
+  // a few words each. The full story is in the resume
+  work: { icon: LucideIcon; text: string }[]
 }
 
-const experiences: ExperienceItem[] = [
+const company = 'EdgeVerve Systems'
+
+const jobs: Job[] = [
   {
-    company: "EdgeVerve Systems Limited (An Infosys Company)",
-    role: "Product Engineer",
-    period: "Aug 2026 – Present",
-    location: "Bengaluru, India",
+    role: 'Product Engineer',
+    period: 'Aug 2026 – Present',
     isCurrent: true,
-    logo: "https://www.edgeverve.com/favicon.ico",
-    highlights: [
-      "Developed and deployed a micro frontend proof of concept integrating multiple front-end applications on a shared BFF server and SDK, preserving user context and eliminating the page reloads of an earlier plugin-based design",
-      "Developed an intent classification agent for the Finacle Universal Banker chatbot that routes requests to specialized AI agents based on prompt, user role and customer context, replacing hard-coded routing logic",
-      "Built a retrieval-augmented generation (RAG) assistant on a Langflow-based platform using documentation, source code and resolved Jira tickets, giving front-end teams of 100+ members self-service support",
-      "Migrated the chatbot to the AG-UI event-streaming protocol and integrated A2UI, enabling AI agents to present interactive interfaces using existing front-end components"
-    ]
+    work: [
+      { icon: LayoutGrid, text: 'Many apps, one page' },
+      { icon: Waypoints, text: 'An agent that routes requests' },
+      { icon: BookOpenText, text: 'Answers from our own docs, for teams of 100+' },
+      { icon: Radio, text: 'Agents that show real UI' },
+    ],
   },
   {
-    company: "EdgeVerve Systems Limited (An Infosys Company)",
-    role: "Product Engineer Intern",
-    period: "Feb 2026 – Jul 2026",
-    location: "Bengaluru, India",
-    isCurrent: false,
-    logo: "https://www.edgeverve.com/favicon.ico",
-    highlights: [
-      "Developed a conversational AI agent for Ladder CDs and integrated it with the React.js chat interface, replacing a scripted workflow; showcased in product demonstrations to banks",
-      "Engineered the supporting backend service to calculate APYs and allocate deposits across products, with configurable products and APIs for each bank",
-      "Extracted the web chat from the Universal Banker codebase into a standalone package, enabling independent builds, testing and releases without rebuilding the host application"
-    ]
+    role: 'Product Engineer Intern',
+    period: 'Feb – Jul 2026',
+    work: [
+      { icon: MessageSquareText, text: 'A deposit agent, demoed to banks' },
+      { icon: Calculator, text: 'The service behind its numbers' },
+      { icon: Package, text: 'Web chat as its own package' },
+    ],
   },
 ]
 
 const Experience = () => {
   return (
     <SectionContainer id="experience">
-      <HeadingDiv heading="Experience" />
-      <div className="space-y-6">
-        {experiences.map((exp, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            viewport={{ once: true }}
-            className="group border border-white/10 rounded-lg p-5 md:p-6 hover:border-white/20 transition-all duration-300 bg-gradient-to-br from-white/4 to-transparent"
+      <HeadingDiv
+        heading="Experience"
+        moreTitle="Resume"
+        moreLink="https://priyanshukumarsinha.github.io/priyanshukumarsinha/PriyanshuKumarSinha.pdf"
+      />
+      <ol className="relative">
+        {/* The line draws itself downwards, through both jobs */}
+        <motion.span
+          aria-hidden="true"
+          className="absolute left-[5px] top-2 bottom-0 w-0.5 origin-top bg-white/20"
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
+          viewport={{ once: true, amount: 0.1 }}
+        />
+        {jobs.map(({ role, period, isCurrent, work }) => (
+          <motion.li
+            key={role}
+            className="relative pb-10 pl-8 last:pb-0"
+            initial="hidden"
+            whileInView="shown"
+            variants={{ shown: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } } }}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-              <div>
-                <h3 className="text-lg md:text-xl font-semibold text-white">
-                  {exp.role}
-                </h3>
-                {/* need to add transition here when the logo is hovered */}
-                <div className="flex items-center gap-2 group/company cursor-pointer mt-0.5">
-                  {exp.logo && (
-                    <img 
-                      src={exp.logo} 
-                      alt={exp.company}
-                      className="w-4 h-4 opacity-0 hidden group-hover/company:flex group-hover/company:opacity-100 transition-opacity duration-300 rounded"
-                    />
-                  )}
-                  <p className="text-sm md:text-base text-white/60 group-hover/company:text-white/80 transition-colors duration-300">{exp.company}</p>
-                </div>
-              </div>
-              <div className="text-xs md:text-sm text-white/50 flex items-center gap-2">
-                {exp.isCurrent && (
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-pulse absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                  </span>
-                )}
-                <span>{exp.period}</span>
-              </div>
-            </div>
-
-            <p className="text-xs text-white/40 mb-3">{exp.location}</p>
-
-            {/* The line draws itself downwards and the points follow it */}
-            <motion.div
-              className="relative"
-              initial="hidden"
-              whileInView="shown"
-              variants={{ shown: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
-              viewport={{ once: true, amount: 0.2 }}
-            >
-              <motion.div
-                className="absolute left-1 top-0 bottom-0 w-0.5 origin-top bg-white/20"
-                variants={{ hidden: { scaleY: 0 }, shown: { scaleY: 1, transition: { duration: 0.8, ease: 'easeOut' } } }}
-              />
-              
-              <ul className="space-y-2">
-                {exp.highlights.map((highlight, hIdx) => (
-                  <motion.li
-                    key={hIdx}
-                    variants={{ hidden: { opacity: 0, x: -8 }, shown: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
-                    className="relative flex gap-0 text-xs md:text-sm text-white/70 leading-relaxed transition-colors duration-200 pl-4 group/item cursor-pointer"
+            <motion.span
+              aria-hidden="true"
+              className={`absolute left-0 top-2 size-3 rounded-full ring-4 ring-[#0a0a0a] ${isCurrent ? 'bg-green-400' : 'bg-white/60'}`}
+              variants={{ hidden: { scale: 0 }, shown: { scale: 1, transition: { type: 'spring', bounce: 0.5, duration: 0.6 } } }}
+            />
+            <h3 className="text-lg md:text-xl font-semibold text-white">{role}</h3>
+            <p className="mt-1 text-sm text-white/60">
+              {company}, {period}
+            </p>
+            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {work.map(({ icon: Icon, text }) => (
+                <motion.li
+                  key={text}
+                  className="group flex items-center gap-3 rounded-lg border border-white/10 bg-gradient-to-br from-white/4 to-transparent p-3 text-sm md:text-base text-white/80 transition-colors hover:border-white/20"
+                  variants={{ hidden: { opacity: 0, x: -12 }, shown: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
+                >
+                  <motion.span
+                    aria-hidden="true"
+                    className="grid size-9 shrink-0 place-items-center rounded-md bg-white/8 text-white"
+                    variants={{
+                      hidden: { scale: 0.4, rotate: -30 },
+                      shown: { scale: 1, rotate: 0, transition: { type: 'spring', bounce: 0.5, duration: 0.7, delay: 0.1 } },
+                    }}
                   >
-                    {/* Horizontal connector line */}
-                    <span className="absolute left-1.5 top-2 w-1.5 h-0.5 bg-white/20 group-hover/item:bg-white/60 transition-all duration-300" />
-                    <span className="group-hover/item:text-white group-hover/item:translate-x-1 transition-all duration-300">
-                      {highlight}
-                    </span>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          </motion.div>
+                    <Icon className="size-4.5 transition-transform group-hover:scale-115" />
+                  </motion.span>
+                  {text}
+                </motion.li>
+              ))}
+            </ul>
+          </motion.li>
         ))}
-      </div>
+      </ol>
     </SectionContainer>
   )
 }

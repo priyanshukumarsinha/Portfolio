@@ -6,7 +6,7 @@ export type NowDrawing = 'blocks' | 'tree' | 'dumbbell'
 export interface NowItem {
   label: string
   title: string
-  text: string
+  text?: string
   link?: { label: string; href: string }
   // what is being worked on, ticked when it is finished
   tasks?: { text: string; done?: boolean }[]
@@ -29,14 +29,14 @@ export const updated = '2026-12-29'
 export const now: NowItem[] = [
   {
     label: 'Building',
-    title: 'Vichaar, my blogging platform',
+    title: 'Vichaar',
     drawing: 'blocks',
-    text: 'I am going back through all of it and fixing it one piece at a time, the front end first. The plan is two hours a night, until nothing is half done.',
+    text: 'My blogging platform. Two hours a night, until nothing is half done.',
     tasks: [
       { text: 'Profile changes that do not save' },
-      { text: 'Three copies of the same update code, to become one' },
-      { text: 'An email pop-up that closes before you can read the error' },
-      { text: 'A profile page that disappears when only its posts fail to load' },
+      { text: 'Three copies of one function' },
+      { text: 'An email pop-up that hides its error' },
+      { text: 'A profile page that vanishes' },
     ],
     link: { label: 'Follow it on GitHub', href: 'https://github.com/priyanshukumarsinha/Vichaar/issues/8' },
   },
@@ -44,17 +44,17 @@ export const now: NowItem[] = [
     label: 'Learning',
     title: 'Binary trees',
     drawing: 'tree',
-    text: "One to three problems a day from Striver's A2Z sheet. I solve them on paper first and type them later.",
+    text: 'On paper first, then in code.',
     progress: {
       done: topics.reduce((sum, [, done]) => sum + done, 0),
       total: topics.reduce((sum, [, , total]) => sum + total, 0),
     },
-    link: { label: 'Everything I have solved', href: '/now/learning/' },
+    link: { label: 'See the tree', href: '/now/learning/' },
   },
   {
     label: 'Reading',
     title: "Harry Potter and the Philosopher's Stone",
-    text: 'In English this time. I first read it in Hindi, as a child.',
+    text: 'In English, this time.',
     chapter: books[0].chapter,
     link: { label: 'My bookshelf', href: '/now/reading/' },
   },
@@ -62,7 +62,6 @@ export const now: NowItem[] = [
     label: 'Training',
     title: 'Five days a week',
     drawing: 'dumbbell',
-    text: 'I log every set, so I can see what moves.',
     link: { label: 'All my progress', href: '/now/training/' },
     training: {
       winsTitle: 'Best sets since September',
@@ -75,10 +74,10 @@ export const now: NowItem[] = [
         { day: 'Monday', plan: 'Core and push-ups', moves: 'Push-ups, pike holds, dead hangs, planks and leg raises' },
         { day: 'Tuesday', plan: 'Chest and biceps', moves: 'Incline bench, chest fly, bench press, pullovers and curls' },
         { day: 'Wednesday', plan: 'Back and triceps', moves: 'Lat pulldown, cable row, back extensions and pressdowns' },
-        { day: 'Thursday', plan: 'Rest', moves: 'No gym. The muscles catch up.', rest: true },
+        { day: 'Thursday', plan: 'Rest', moves: 'No gym', rest: true },
         { day: 'Friday', plan: 'Shoulders and legs', moves: 'Shoulder press, lateral raises, lunges, squats and leg press' },
         { day: 'Saturday', plan: 'Chest and back', moves: 'Dumbbell presses, chest fly, lat pulldown and cable row' },
-        { day: 'Sunday', plan: 'Rest', moves: 'No gym. The muscles catch up.', rest: true },
+        { day: 'Sunday', plan: 'Rest', moves: 'No gym', rest: true },
       ],
     },
   },

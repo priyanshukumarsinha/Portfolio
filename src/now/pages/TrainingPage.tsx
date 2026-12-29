@@ -11,7 +11,7 @@ const short = (date: string) =>
 const most = Math.max(...weeks.map(([, count]) => count))
 
 const TrainingPage = () => (
-  <Page title="Training" intro="Every session since I started writing them down, on 21 September 2026.">
+  <Page title="Training" intro="Every session since 21 September 2026.">
     <Reveal className="mt-12 grid grid-cols-3 gap-4">
       {[
         [totals.workouts, 'workouts'],
@@ -61,7 +61,7 @@ const TrainingPage = () => (
     <section className="mt-16">
       <h2 className="text-lg md:text-xl font-semibold text-white">What got stronger</h2>
       <p className="mt-2 text-base leading-relaxed text-white/70">
-        The best set of each session. The dip in the middle of December was a planned easy week.
+        Best set, each session. The dip was a planned easy week.
       </p>
       <div className="mt-8 grid gap-x-12 gap-y-12 md:grid-cols-2">
         {lifts.map((lift) => (

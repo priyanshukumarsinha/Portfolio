@@ -48,12 +48,9 @@ const CTA = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-transparent to-purple-500/0 pointer-events-none" />
         
         <div className="relative z-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 leading-tight">
             Let's Build Something Great
           </h2>
-          <p className="text-base md:text-lg text-white/65 mb-6 max-w-xl">
-            Interested in frontend engineering, AI workflows or product development? Let's connect!
-          </p>
           
           <motion.div
             className="flex flex-wrap gap-3"

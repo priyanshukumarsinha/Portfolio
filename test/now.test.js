@@ -17,7 +17,9 @@ test('now: the date is real and not in the future', () => {
 test('now: every item is complete', () => {
   assert.equal(new Set(now.map(({ label }) => label)).size, now.length)
   for (const { label, title, text, link, progress, training } of now) {
-    assert.ok(label && title && text, label)
+    assert.ok(label && title, label)
+    // Short on purpose: nobody comes here to read a lot
+    assert.ok(!text || text.length <= 80, `${label}: ${text?.length} characters`)
     if (link) assert.ok(link.href.startsWith('https://') || existsSync(`.${link.href}index.html`), label)
     if (progress) assert.ok(progress.done >= 0 && progress.done <= progress.total && progress.total > 0, label)
     if (training) assert.equal(new Set(training.week.map(({ day }) => day)).size, 7, label)

@@ -26,9 +26,6 @@ const Banner = () => {
             <h2 className="text-lg md:text-xl font-semibold text-white/95">
               Product Engineer
             </h2>
-            <p className="text-sm md:text-base text-white/70">
-              Frontend & AI Engineering • Conversational Systems • Banking Workflows
-            </p>
           </motion.div>
           
           <motion.div
