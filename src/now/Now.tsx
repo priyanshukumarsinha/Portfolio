@@ -8,6 +8,7 @@ import Tasks from './Tasks'
 import Training from './Training'
 import { rise } from './styles'
 import { BackLink, MoreLink, Title } from './ui'
+import DockElement from '../DockElement'
 
 const updatedText = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -21,7 +22,7 @@ const Now = () => {
     // People who ask their device for less motion get the page without movement
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-background">
-        <main className="mx-auto max-w-3xl px-6 md:px-8 pt-12 md:pt-20 pb-20">
+        <main className="mx-auto max-w-3xl px-6 md:px-8 pt-12 md:pt-20 pb-40">
           <BackLink href="/">Priyanshu Kumar Sinha</BackLink>
 
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
@@ -80,6 +81,7 @@ const Now = () => {
             ))}
           </div>
         </main>
+        <DockElement />
       </div>
     </MotionConfig>
   )

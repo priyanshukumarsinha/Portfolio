@@ -8,6 +8,7 @@ import { BackLink, MoreLink, Reveal, Title } from '../now/ui'
 import Commits from './Commits'
 import Player from './Player'
 import Tree, { type Folder } from './Tree'
+import DockElement from '../DockElement'
 
 interface Repository {
   updated: string
@@ -79,7 +80,7 @@ const ProjectPage = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-background">
-        <main className="mx-auto max-w-3xl px-6 md:px-8 pt-12 md:pt-20 pb-20">
+        <main className="mx-auto max-w-3xl px-6 md:px-8 pt-12 md:pt-20 pb-40">
           <BackLink href="/#projects">Projects</BackLink>
           <Title text={title}>
             {status && <span className="rounded-full border border-border-strong px-3 py-1 text-xs md:text-sm font-normal tracking-normal text-foreground-soft">{status}</span>}
@@ -196,6 +197,7 @@ const ProjectPage = () => {
             <MoreLink href={`/projects/${next.slug}/`}>Next: {next.title}</MoreLink>
           </div>
         </main>
+        <DockElement />
       </div>
     </MotionConfig>
   )

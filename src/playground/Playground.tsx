@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { languages, type Language } from './languages'
 import { run, type Result } from './run'
+import DockElement from '../DockElement'
 
 const START = languages[0]
 const focus = 'outline-none focus-visible:ring-2 focus-visible:ring-ring'
@@ -196,7 +197,7 @@ const Playground = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:px-8 md:py-14">
+      <main className="mx-auto flex max-w-6xl flex-col gap-8 px-6 pt-10 pb-40 md:px-8 md:pt-14">
         <header className="flex flex-col gap-3">
           <a href="/" className={`self-start rounded text-sm text-foreground-soft underline underline-offset-4 hover:text-foreground ${focus}`}>
             Priyanshu Kumar Sinha
@@ -238,6 +239,7 @@ const Playground = () => {
 
         <Workspace key={language.id} language={language} />
       </main>
+      <DockElement />
     </div>
   )
 }

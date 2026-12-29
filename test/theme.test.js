@@ -47,3 +47,15 @@ test('every page reads the chosen theme before it is drawn', () => {
   for (const file of globSync(['index.html', 'now/**/*.html', 'projects/*.html', 'playground/*.html', 'public/mini-apps/*.html'], { cwd: new URL('..', import.meta.url) }))
     assert.match(read(file), /<script src="\/theme\.js"><\/script>/, file)
 })
+
+test('the dock is on every page, with the same links', () => {
+  for (const file of ['src/App.tsx', 'src/now/Now.tsx', 'src/now/pages/Page.tsx', 'src/project/ProjectPage.tsx', 'src/playground/Playground.tsx'])
+    assert.match(read(file), /<DockElement \/>/, file)
+  for (const file of globSync('public/mini-apps/*.html', { cwd: new URL('..', import.meta.url) }))
+    assert.match(read(file), /<script type="module" src="dock\.js"><\/script>/, file)
+
+  const site = [...read('src/DockElement.tsx').matchAll(/(?:href|url): "([^"]+)"/g)].map(([, href]) => href)
+  const plain = [...read('public/mini-apps/dock.js').matchAll(/href: '([^']+)'/g)].map(([, href]) => href)
+  assert.equal(site.length, 5)
+  assert.deepEqual(plain, site)
+})

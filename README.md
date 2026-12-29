@@ -35,6 +35,7 @@ npm run dev
 | Project videos | `public/videos/<slug>.mp4` |
 | LinkedIn posts, from a SociableKIT feed | run `npm run content` |
 | Mini apps | `public/mini-apps/` |
+| Dock, on every page | `src/DockElement.tsx`, and `public/mini-apps/dock.js` for the mini apps |
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |
 | Colours, light and dark | the tokens at the top of `src/index.css`. For the mini apps, `public/mini-apps/theme.css` |
