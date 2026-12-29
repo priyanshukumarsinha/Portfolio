@@ -24,7 +24,7 @@ const Intro = () => {
         {line.split(' ').map((word, index) => (
           <motion.span
             key={index}
-            className={highlight.includes(word) ? 'font-semibold text-highlight' : undefined}
+            className={highlight.includes(word) ? 'font-semibold text-highlight-text' : undefined}
             variants={{ hidden: { opacity: 0.2 }, shown: { opacity: 1 } }}
           >
             {word}{' '}
