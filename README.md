@@ -37,6 +37,9 @@ npm run dev
 | Colours and theme | `src/index.css` |
 | Playground examples and texts | `src/playground/languages.ts` |
 | Now page: what I am doing these days | `src/data/now.ts` |
+| Bookshelf | `src/data/reading.ts` |
+| Training progress | `src/data/training.ts` |
+| Problems solved, by topic | `src/data/learning.ts` |
 
 ## Update a language in the playground
 

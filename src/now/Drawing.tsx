@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, type Variants } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import type { NowDrawing } from '../data/now'
 
 const light = '#d4d4d4'
@@ -93,67 +93,33 @@ const Tree = () => (
   </>
 )
 
-// An open book that turns two pages
-const rightPage = 'M72 18 C84 8 112 8 132 13 V63 C112 58 84 58 72 68 Z'
-const leftPage = 'M72 18 C60 8 32 8 12 13 V63 C32 58 60 58 72 68 Z'
-const cover: Variants = {
-  hidden: { pathLength: 0, opacity: 0 },
-  shown: { pathLength: 1, opacity: 1, transition: { duration: 0.6, delay: 0.2 } },
-}
-const Book = () => (
-  <>
-    <motion.path d={leftPage} fill="none" stroke={light} strokeWidth="3" strokeLinejoin="round" variants={cover} />
-    <motion.path d={rightPage} fill="none" stroke={light} strokeWidth="3" strokeLinejoin="round" variants={cover} />
-    {[0, 1].map((page) => (
-      <motion.path
-        key={page}
-        d={rightPage}
-        fill="#0a0a0a"
-        stroke={light}
-        strokeWidth="3"
-        strokeLinejoin="round"
-        style={{ originX: 0 }}
-        variants={{
-          hidden: { scaleX: 1, opacity: 0 },
-          shown: {
-            scaleX: [1, -1],
-            opacity: [0, 1, 1, 0],
-            transition: { duration: 0.8, delay: 0.9 + page * 0.7, ease: 'easeInOut' },
-          },
-        }}
-      />
+// A dumbbell that is lifted twice
+const plates = [
+  { x: 14, y: 20, height: 44 },
+  { x: 28, y: 12, height: 60 },
+  { x: 96, y: 12, height: 60 },
+  { x: 110, y: 20, height: 44 },
+]
+const Dumbbell = () => (
+  <motion.g
+    variants={{
+      hidden: { opacity: 0, y: 6, rotate: 0 },
+      shown: {
+        opacity: 1,
+        y: [6, 6, -8, 4, -8, 0],
+        rotate: [0, 0, -5, 0, 5, 0],
+        transition: { duration: 2, delay: 0.2, ease: 'easeInOut', opacity: { duration: 0.3, delay: 0.2 } },
+      },
+    }}
+  >
+    <rect x="4" y="38" width="128" height="8" rx="4" fill={dim} />
+    {plates.map(({ x, y, height }) => (
+      <rect key={x} x={x} y={y} width="12" height={height} rx="4" fill={light} />
     ))}
-  </>
+  </motion.g>
 )
 
-// Monday to Sunday: five days of training, two of rest
-const days = [true, true, true, false, true, true, false]
-const Week = () => (
-  <>
-    {days.map((trains, index) => (
-      <motion.rect
-        key={index}
-        x={index * 20.5}
-        y={trains ? 8 : 58}
-        width="13"
-        height={trains ? 62 : 12}
-        rx="4"
-        fill={trains ? light : dim}
-        style={{ originY: 1 }}
-        variants={{
-          hidden: { scaleY: 0, opacity: 0 },
-          shown: {
-            scaleY: trains ? [0, 1.08, 1] : 1,
-            opacity: 1,
-            transition: { duration: 0.4, delay: 0.25 + index * 0.1, ease: 'easeOut' },
-          },
-        }}
-      />
-    ))}
-  </>
-)
-
-const drawings: Record<NowDrawing, () => React.JSX.Element> = { blocks: Blocks, tree: Tree, book: Book, week: Week }
+const drawings: Record<NowDrawing, () => React.JSX.Element> = { blocks: Blocks, tree: Tree, dumbbell: Dumbbell }
 
 // Plays each time it scrolls into view
 const Drawing = ({ name }: { name: NowDrawing }) => {
