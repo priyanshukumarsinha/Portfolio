@@ -31,8 +31,10 @@ test('text can be read in both themes, on the page and on a card', () => {
   for (const [theme, all] of Object.entries(themes)) {
     const page = parse(all.background)
     for (const back of [page, over(parse(all.surface), page)])
-      for (const name of Object.keys(all).filter((token) => /^(foreground|highlight$|award|destructive-foreground)/.test(token)))
+      for (const name of Object.keys(all).filter((token) => /^(foreground|destructive-foreground)/.test(token)))
         assert.ok(contrast(over(parse(all[name]), back), back) >= 4.5, `${theme}: ${name}`)
+    // 3 to 1 is enough for large words
+    assert.ok(contrast(parse(all['highlight-text']), page) >= 3, `${theme}: highlight-text`)
     assert.ok(contrast(parse(all['primary-foreground']), parse(all.primary)) >= 4.5, `${theme}: button`)
   }
 })

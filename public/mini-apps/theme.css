@@ -30,8 +30,8 @@
   --text: #0a0a0a;
   --text-soft: rgb(10 10 10 / 74%);
   --text-quiet: rgb(10 10 10 / 64%);
-  --good: #137636;
-  --warn: #b45309;
+  --good: #00c950;
+  --warn: #fbab00;
   --bad: #dc2626;
 }
 

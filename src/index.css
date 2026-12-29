@@ -46,10 +46,12 @@ html {
   --mark-dim: #8f8f8f;
   --mark-off: #cfcfcf;
 
-  /* green for what is current, gold for awards, red for mistakes */
-  --highlight: #137636;
+  /* green for what is current, gold for awards, red for mistakes.
+     highlight-text is for large words, so it is a little deeper on light */
+  --highlight: #00c950;
+  --highlight-text: #00a63e;
   --highlight-inverse: #4ade80;
-  --award: #a54b08;
+  --award: #fbab00;
   --destructive: #dc2626;
   --destructive-foreground: #991b1b;
 }
@@ -82,6 +84,7 @@ html {
   --mark-off: #404040;
 
   --highlight: #05df72;
+  --highlight-text: #05df72;
   --highlight-inverse: #16a34a;
   --award: #ffb900;
   --destructive: #f87171;
@@ -113,6 +116,7 @@ html {
   --color-mark-dim: var(--mark-dim);
   --color-mark-off: var(--mark-off);
   --color-highlight: var(--highlight);
+  --color-highlight-text: var(--highlight-text);
   --color-highlight-inverse: var(--highlight-inverse);
   --color-award: var(--award);
   --color-destructive: var(--destructive);
