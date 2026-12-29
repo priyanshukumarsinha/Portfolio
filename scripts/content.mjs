@@ -80,6 +80,24 @@ const renderReadme = (text, link) => {
   return marked.parse(text.replace(/^\s*#\s.*\n/, '')).replace(/<p>\s*<\/p>\n?/g, '')
 }
 
+// Commits in each month, by the day in India. Merges are left out, because they add no work of their own
+const countCommits = (link) => {
+  const folder = mkdtempSync(path.join(tmpdir(), 'log-'))
+  try {
+    git(folder, 'clone', '-q', '--bare', '--single-branch', '--filter=tree:0', `${link}.git`, '.')
+    const months = {}
+    const log = execFileSync('git', ['log', '--no-merges', '--format=%ad', '--date=format-local:%Y-%m'], {
+      cwd: folder,
+      encoding: 'utf8',
+      env: { ...process.env, TZ: 'Asia/Kolkata' },
+    })
+    for (const month of log.trim().split('\n')) months[month] = (months[month] ?? 0) + 1
+    return Object.entries(months).sort(([a], [b]) => a.localeCompare(b))
+  } finally {
+    rmSync(folder, { recursive: true, force: true })
+  }
+}
+
 mkdirSync('public/repos', { recursive: true })
 for (const { slug, link } of projects) {
   const folder = mkdtempSync(path.join(tmpdir(), 'repo-'))
@@ -96,6 +114,7 @@ for (const { slug, link } of projects) {
     const readme = listed.map(([file]) => file).find((file) => /^readme\.md$/i.test(file))
     const data = {
       updated: git(folder, 'log', '-1', '--format=%cs').trim(),
+      commits: countCommits(link),
       languages: countLanguages(own, !own.some(([file]) => file.endsWith('.cpp'))),
       tree,
       readme: readme ? renderReadme(readFileSync(path.join(folder, readme), 'utf8'), link) : '',
