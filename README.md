@@ -31,6 +31,9 @@ npm run dev
 | --- | --- |
 | Work experience | `src/components/Experience.tsx` |
 | Projects | `src/data/projects.ts`, with pictures in `public/projects` |
+| Project pages: files, READMEs and matching articles | run `npm run content` |
+| Project videos | `public/videos/<slug>.mp4` |
+| LinkedIn posts | `src/data/linkedin.ts` |
 | Mini apps | `public/mini-apps/` |
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |

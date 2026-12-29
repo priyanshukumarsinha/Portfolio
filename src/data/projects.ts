@@ -1,5 +1,7 @@
 export interface Project {
   title: string
+  // the address of its page: /projects/<slug>/, and the name of its video in public/videos
+  slug: string
   // one short line, 50 characters at most
   description: string
   // how it is built, in the order worth reading
@@ -11,7 +13,15 @@ export interface Project {
   status?: 'In progress' | 'Team project'
   // a page where visitors can use it. Only for addresses that were opened and work
   action?: { label: 'Open' | 'Try it'; href: string }
+  // what to look for in articles and posts, when the title is too common a word
+  words?: string[]
+  // said under the video, when it does not show the code on main
+  videoNote?: string
 }
+
+// Does this text name the project?
+export const matches = ({ title, words = [title] }: Project, text: string) =>
+  words.some((word) => new RegExp(`\\b${word.replace(/[\s-]+/g, '[\\s-]*')}\\b`, 'i').test(text))
 
 const repo = (name: string) => `https://github.com/priyanshukumarsinha/${name}`
 const image = (name: string) =>
@@ -22,6 +32,7 @@ const image = (name: string) =>
 export const projects: Project[] = [
   {
     title: 'Vichaar',
+    slug: 'vichaar',
     description: 'A full-stack blogging platform.',
     details: [
       'The site is React and TypeScript on Vercel. The API is Hono on Cloudflare Workers, with Prisma and PostgreSQL.',
@@ -34,6 +45,7 @@ export const projects: Project[] = [
   },
   {
     title: 'SchedLang',
+    slug: 'schedlang',
     description: 'See which real-time task will be late.',
     details: [
       'Written from scratch: a lexer, an LL(1) recursive descent parser, a syntax tree and a scheduler.',
@@ -47,6 +59,7 @@ export const projects: Project[] = [
   },
   {
     title: 'HTTP Server',
+    slug: 'http-server',
     description: 'A web server in plain C, with no libraries.',
     details: [
       'A pool of worker threads takes clients from a queue, guarded by a lock and a condition variable.',
@@ -59,6 +72,8 @@ export const projects: Project[] = [
   },
   {
     title: 'RainCheck',
+    slug: 'raincheck',
+    videoNote: 'The video shows the version in review.',
     description: 'Is collecting rainwater worth it for your home?',
     status: 'In progress',
     details: [
@@ -73,6 +88,8 @@ export const projects: Project[] = [
   },
   {
     title: 'WebShield',
+    slug: 'webshield',
+    videoNote: 'The video shows the version in review.',
     description: 'How risky does this website look?',
     status: 'In progress',
     details: [
@@ -86,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     title: 'AutoLang',
+    slug: 'autolang',
     description: 'A language for how cars react to their sensors.',
     status: 'Team project',
     details: [
@@ -100,6 +118,7 @@ export const projects: Project[] = [
   },
   {
     title: 'SignalLang',
+    slug: 'signallang',
     description: 'Signal formulas, in fewer steps.',
     details: [
       'Produces three-address code and removes the steps that nothing uses. Its example goes from 14 steps to 5.',
@@ -113,6 +132,7 @@ export const projects: Project[] = [
   },
   {
     title: 'SensorLang',
+    slug: 'sensorlang',
     description: 'Sensor scripts, turned into C++.',
     details: [
       'A first compiler with every stage in place: lexer, parser and code output.',
@@ -126,6 +146,8 @@ export const projects: Project[] = [
   },
   {
     title: 'Repeat',
+    slug: 'repeat',
+    words: ['repeat app', 'repeat reader', 'repeat-seven'],
     description: 'dev.to articles, without the noise.',
     status: 'In progress',
     details: [
@@ -139,6 +161,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Restaurant App',
+    slug: 'restaurant',
     description: 'Food ordering with a live menu.',
     status: 'In progress',
     details: [
