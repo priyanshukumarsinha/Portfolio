@@ -1,8 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
 
-const paper = '#d4d4d4'
-const ink = '#0a0a0a'
-
 // Where each letter ends up: across, up, tilt and size
 const letters = [
   { x: 46, y: 44, tilt: -16, size: 0.8 },
@@ -47,8 +44,8 @@ const ReadingScene = () => {
             animate={reduced ? undefined : { y: [0, -4, 0, 3, 0], rotate: [0, 2, 0, -2, 0] }}
             transition={{ duration: 5 + index * 0.7, repeat: 5, ease: 'easeInOut' }}
           >
-            <rect x="-17" y="-11" width="34" height="22" rx="2" fill={paper} />
-            <path d="M-16 -10 L0 3 L16 -10" fill="none" stroke={ink} strokeWidth="1.5" strokeLinejoin="round" />
+            <rect x="-17" y="-11" width="34" height="22" rx="2" className="fill-mark" />
+            <path d="M-16 -10 L0 3 L16 -10" fill="none" className="stroke-background" strokeWidth="1.5" strokeLinejoin="round" />
           </motion.g>
         </motion.g>
       ))}
@@ -58,8 +55,7 @@ const ReadingScene = () => {
           <motion.path
             key={page}
             d={page}
-            fill={ink}
-            stroke={paper}
+            className="fill-background stroke-mark"
             strokeWidth="2"
             strokeLinejoin="round"
             variants={{
@@ -72,7 +68,7 @@ const ReadingScene = () => {
       {[108, 116, 124].map((y, index) => (
         <motion.g
           key={y}
-          stroke="#5a5a5a"
+          className="stroke-mark-dim"
           strokeWidth="2"
           strokeLinecap="round"
           variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { delay: 0.6 + index * 0.12 } } }}

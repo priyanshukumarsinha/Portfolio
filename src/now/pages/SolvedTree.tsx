@@ -47,11 +47,10 @@ const SolvedTree = ({ total, solved }: Props) => {
               <path
                 key={child}
                 d={`M${from.x} ${from.y} L${to.x} ${to.y}`}
-                stroke="#fff"
                 strokeOpacity={child + 1 <= reached ? 0.5 : 0.15}
                 strokeWidth="1.5"
                 vectorEffect="non-scaling-stroke"
-                className="transition-[stroke-opacity] duration-300"
+                className="stroke-foreground transition-[stroke-opacity] duration-300"
               />
             )
           })}
@@ -64,7 +63,7 @@ const SolvedTree = ({ total, solved }: Props) => {
               <span
                 key={index}
                 aria-hidden="true"
-                className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#0a0a0a]"
+                className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-border-hover bg-background"
                 style={place}
               />
             )
@@ -76,12 +75,12 @@ const SolvedTree = ({ total, solved }: Props) => {
               aria-pressed={index === current}
               onClick={() => setPicked(index)}
               onPointerEnter={(event) => event.pointerType === 'mouse' && setPicked(index)}
-              className="absolute grid size-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute grid size-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={place}
             >
               <motion.span
-                className={`size-5 rounded-full ring-4 ring-[#0a0a0a] transition-colors duration-200 ${
-                  index > reached ? 'bg-[#333]' : index === current ? 'bg-green-400' : 'bg-[#d4d4d4]'
+                className={`size-5 rounded-full ring-4 ring-background transition-colors duration-200 ${
+                  index > reached ? 'bg-mark-off' : index === current ? 'bg-highlight' : 'bg-mark'
                 }`}
                 initial={false}
                 animate={{ scale: index === current && index <= reached ? 1.3 : 1 }}
@@ -91,7 +90,7 @@ const SolvedTree = ({ total, solved }: Props) => {
           )
         })}
       </div>
-      <p className="mt-3 flex h-7 items-center justify-center text-base font-medium text-white">
+      <p className="mt-3 flex h-7 items-center justify-center text-base font-medium text-foreground">
         {href ? (
           <a href={href} className="group">
             <span className={linkClass}>{name}</span>

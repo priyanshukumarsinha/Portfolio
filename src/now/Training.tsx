@@ -16,23 +16,23 @@ const Training = ({ wins, winsTitle, week }: TrainingData) => {
 
   return (
     <>
-      <p className="mt-6 text-sm text-white/60">{winsTitle}</p>
+      <p className="mt-6 text-sm text-foreground-muted">{winsTitle}</p>
       <dl className="mt-3 grid grid-cols-3 gap-4">
         {wins.map(({ value, unit, label, before }) => (
           <div key={label} className="flex flex-col-reverse justify-end">
-            <dt className="text-sm leading-snug text-white/70">
+            <dt className="text-sm leading-snug text-foreground-soft">
               {label}
-              <span className="block text-white/60">{before}</span>
+              <span className="block text-foreground-muted">{before}</span>
             </dt>
-            <dd className="mb-1 text-3xl md:text-4xl font-semibold tracking-tight text-white tabular-nums">
+            <dd className="mb-1 text-3xl md:text-4xl font-semibold tracking-tight text-foreground tabular-nums">
               <Count to={value} />
-              {unit && <span className="ml-1 text-base font-normal text-white/60">{unit}</span>}
+              {unit && <span className="ml-1 text-base font-normal text-foreground-muted">{unit}</span>}
             </dd>
           </div>
         ))}
       </dl>
 
-      <p id="training-week" className="mt-8 text-sm text-white/60">
+      <p id="training-week" className="mt-8 text-sm text-foreground-muted">
         My week
       </p>
       <div role="group" aria-labelledby="training-week" className="mt-3 grid grid-cols-7 gap-1.5 md:gap-2">
@@ -45,14 +45,14 @@ const Training = ({ wins, winsTitle, week }: TrainingData) => {
               aria-pressed={active}
               aria-label={day === today ? `${day}, today` : day}
               onClick={() => setPicked(day)}
-              className={`relative h-11 cursor-pointer rounded-lg text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                active ? 'text-black' : rest ? 'text-white/60 hover:bg-white/5' : 'bg-white/8 text-white/90 hover:bg-white/15'
+              className={`relative h-11 cursor-pointer rounded-lg text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                active ? 'text-primary-foreground' : rest ? 'text-foreground-muted hover:bg-surface' : 'bg-surface text-foreground-strong hover:bg-surface-strong'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="training-day"
-                  className="absolute inset-0 rounded-lg bg-white"
+                  className="absolute inset-0 rounded-lg bg-primary"
                   transition={{ type: 'spring', duration: 0.4, bounce: 0.15 }}
                 />
               )}
@@ -60,7 +60,7 @@ const Training = ({ wins, winsTitle, week }: TrainingData) => {
               {day === today && (
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full ${active ? 'bg-green-600' : 'bg-green-400'}`}
+                  className={`absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full ${active ? 'bg-highlight-inverse' : 'bg-highlight'}`}
                 />
               )}
             </button>
@@ -76,11 +76,11 @@ const Training = ({ wins, winsTitle, week }: TrainingData) => {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.15 }}
           >
-            <p className="font-medium text-white">
+            <p className="font-medium text-foreground">
               {shown.plan}
-              <span className="ml-2 text-sm font-normal text-white/60">{shown.day === today ? 'Today' : shown.day}</span>
+              <span className="ml-2 text-sm font-normal text-foreground-muted">{shown.day === today ? 'Today' : shown.day}</span>
             </p>
-            <p className="mt-1 text-base leading-relaxed text-white/70">{shown.moves}</p>
+            <p className="mt-1 text-base leading-relaxed text-foreground-soft">{shown.moves}</p>
           </motion.div>
         </AnimatePresence>
       </div>

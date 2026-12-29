@@ -29,13 +29,13 @@ const LiftChart = ({ lift: { name, unit, points }, from, to }: { lift: Lift; fro
   return (
     <figure>
       <figcaption className="flex items-baseline justify-between gap-4">
-        <span className="text-base font-semibold text-white">{name}</span>
-        <span className="text-sm text-white/60">
+        <span className="text-base font-semibold text-foreground">{name}</span>
+        <span className="text-sm text-foreground-muted">
           {withUnit(first)} to {withUnit(best)}
         </span>
       </figcaption>
       <div
-        className="relative mt-3 h-24 touch-pan-y border-b border-white/15"
+        className="relative mt-3 h-24 touch-pan-y border-b border-border-strong"
         onPointerMove={pick}
         onPointerDown={pick}
         onPointerLeave={() => setPicked(null)}
@@ -53,7 +53,7 @@ const LiftChart = ({ lift: { name, unit, points }, from, to }: { lift: Lift; fro
           <motion.path
             d={line}
             fill="none"
-            stroke="#d4d4d4"
+            className="stroke-mark"
             strokeWidth="2"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -66,13 +66,13 @@ const LiftChart = ({ lift: { name, unit, points }, from, to }: { lift: Lift; fro
         </motion.svg>
         <span
           aria-hidden="true"
-          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-green-400 ring-2 ring-[#0a0a0a] transition-[left,top] duration-150"
+          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-highlight ring-2 ring-background transition-[left,top] duration-150"
           style={{ left: `${spots[shown].x}%`, top: `${spots[shown].y}%` }}
         />
       </div>
-      <p className="mt-2 text-sm text-white/60 tabular-nums">
+      <p className="mt-2 text-sm text-foreground-muted tabular-nums">
         {picked === null ? 'Best' : day(points[shown][0])}:{' '}
-        <span className="text-white/90">{withUnit(points[shown][1])}</span>
+        <span className="text-foreground-strong">{withUnit(points[shown][1])}</span>
         {picked === null && ` on ${day(points[shown][0])}`}
       </p>
       <div className="sr-only">

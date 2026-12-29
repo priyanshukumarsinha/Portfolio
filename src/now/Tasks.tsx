@@ -14,7 +14,7 @@ const ring = {
 // The fixes in progress. An open one has an empty ring, a finished one gets a tick
 const Tasks = ({ tasks }: { tasks: NonNullable<NowItem['tasks']> }) => (
   <>
-    <p id="fixing-now" className="mt-6 text-sm text-white/60">
+    <p id="fixing-now" className="mt-6 text-sm text-foreground-muted">
       Fixing now
     </p>
     <motion.ul
@@ -26,10 +26,10 @@ const Tasks = ({ tasks }: { tasks: NonNullable<NowItem['tasks']> }) => (
       viewport={{ once: true, amount: 0.2 }}
     >
       {tasks.map(({ text, done }) => (
-        <motion.li key={text} variants={row} className={`flex gap-3 ${done ? 'text-white/60' : 'text-white/90'}`}>
+        <motion.li key={text} variants={row} className={`flex gap-3 ${done ? 'text-foreground-muted' : 'text-foreground-strong'}`}>
           <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-0.5 md:mt-1 size-4 shrink-0">
-            <motion.circle cx="8" cy="8" r="6.5" fill="none" stroke="#8a8a8a" strokeWidth="1.5" strokeLinecap="round" variants={ring} />
-            {done && <motion.path d="M5 8.2 L7.2 10.4 L11 6" fill="none" stroke="#4ade80" strokeWidth="1.5" variants={ring} />}
+            <motion.circle cx="8" cy="8" r="6.5" fill="none" className="stroke-foreground-faint" strokeWidth="1.5" strokeLinecap="round" variants={ring} />
+            {done && <motion.path d="M5 8.2 L7.2 10.4 L11 6" fill="none" className="stroke-highlight" strokeWidth="1.5" variants={ring} />}
           </svg>
           <span>
             {text}

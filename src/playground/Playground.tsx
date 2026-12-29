@@ -3,7 +3,7 @@ import { languages, type Language } from './languages'
 import { run, type Result } from './run'
 
 const START = languages[0]
-const focus = 'outline-none focus-visible:ring-2 focus-visible:ring-white/70'
+const focus = 'outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 function languageFromAddress(): Language {
   return languages.find(({ id }) => `#${id}` === window.location.hash) ?? START
@@ -20,7 +20,7 @@ const Choice = ({ isChosen, onChoose, children }: { isChosen: boolean; onChoose:
     aria-pressed={isChosen}
     onClick={onChoose}
     className={`min-h-10 rounded-md border px-3 text-sm ${focus} ${
-      isChosen ? 'border-white/40 bg-white/10 text-white' : 'border-white/10 text-white/70 hover:border-white/30'
+      isChosen ? 'border-border-hover bg-surface-strong text-foreground' : 'border-border text-foreground-soft hover:border-border-hover'
     }`}
   >
     {children}
@@ -92,10 +92,10 @@ const Workspace = ({ language }: { language: Language }) => {
           ))}
         </div>
 
-        <div className="flex h-80 overflow-hidden rounded-lg border border-white/15 bg-white/[0.03] font-mono text-sm leading-6 focus-within:border-white/50 lg:h-[26rem]">
-          <div ref={gutter} aria-hidden="true" className="shrink-0 select-none overflow-hidden py-3 text-right text-white/40">
+        <div className="flex h-80 overflow-hidden rounded-lg border border-border-strong bg-surface font-mono text-sm leading-6 focus-within:border-ring lg:h-[26rem]">
+          <div ref={gutter} aria-hidden="true" className="shrink-0 select-none overflow-hidden py-3 text-right text-foreground-faint">
             {Array.from({ length: lineCount }, (_, index) => (
-              <div key={index} className={`px-3 ${wrongLines.has(index + 1) ? 'bg-red-500/25 text-red-200' : ''}`}>
+              <div key={index} className={`px-3 ${wrongLines.has(index + 1) ? 'bg-destructive/25 text-destructive-foreground' : ''}`}>
                 {index + 1}
               </div>
             ))}
@@ -118,12 +118,12 @@ const Workspace = ({ language }: { language: Language }) => {
             spellCheck={false}
             autoCapitalize="off"
             autoCorrect="off"
-            className="min-w-0 flex-1 resize-none bg-transparent py-3 pr-3 text-base leading-6 text-white/90 outline-none sm:text-sm sm:leading-6"
+            className="min-w-0 flex-1 resize-none bg-transparent py-3 pr-3 text-base leading-6 text-foreground-strong outline-none sm:text-sm sm:leading-6"
           />
         </div>
 
         {language.valuesHint && (
-          <label className="flex flex-col gap-2 text-sm text-white/70">
+          <label className="flex flex-col gap-2 text-sm text-foreground-soft">
             Starting values
             <input
               value={values}
@@ -133,7 +133,7 @@ const Workspace = ({ language }: { language: Language }) => {
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
-              className={`h-11 rounded-md border border-white/15 bg-white/[0.03] px-3 font-mono text-base text-white/90 placeholder:text-white/40 disabled:opacity-50 sm:text-sm ${focus}`}
+              className={`h-11 rounded-md border border-border-strong bg-surface px-3 font-mono text-base text-foreground-strong placeholder:text-foreground-faint disabled:opacity-50 sm:text-sm ${focus}`}
             />
           </label>
         )}
@@ -141,7 +141,7 @@ const Workspace = ({ language }: { language: Language }) => {
         <button
           type="submit"
           disabled={isRunning}
-          className={`h-11 rounded-md bg-white px-6 font-medium text-black hover:bg-white/90 disabled:opacity-60 sm:self-start ${focus}`}
+          className={`h-11 rounded-md bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 sm:self-start ${focus}`}
         >
           {isRunning ? 'Running' : 'Run'}
         </button>
@@ -166,7 +166,7 @@ const Workspace = ({ language }: { language: Language }) => {
         )}
         <div aria-live="polite" className="flex flex-col gap-3">
           {result?.errors && (
-            <pre className="whitespace-pre-wrap rounded-lg border border-red-400/40 bg-red-500/10 p-4 font-mono text-sm leading-6 text-red-100">
+            <pre className="whitespace-pre-wrap rounded-lg border border-destructive/40 bg-destructive/10 p-4 font-mono text-sm leading-6 text-destructive-foreground">
               {result.errors}
             </pre>
           )}
@@ -174,7 +174,7 @@ const Workspace = ({ language }: { language: Language }) => {
             <pre
               tabIndex={0}
               aria-label="Output"
-              className={`overflow-x-auto rounded-lg border border-white/10 p-4 font-mono text-xs leading-5 text-white/85 sm:text-sm sm:leading-6 ${focus}`}
+              className={`overflow-x-auto rounded-lg border border-border p-4 font-mono text-xs leading-5 text-foreground-strong sm:text-sm sm:leading-6 ${focus}`}
             >
               {result.output.replace(/^\n+/, '')}
             </pre>
@@ -195,20 +195,20 @@ const Playground = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <main className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:px-8 md:py-14">
         <header className="flex flex-col gap-3">
-          <a href="/" className={`self-start rounded text-sm text-white/70 underline underline-offset-4 hover:text-white ${focus}`}>
+          <a href="/" className={`self-start rounded text-sm text-foreground-soft underline underline-offset-4 hover:text-foreground ${focus}`}>
             Priyanshu Kumar Sinha
           </a>
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Try my three small languages</h1>
-          <p className="max-w-2xl text-white/70">
+          <p className="max-w-2xl text-foreground-soft">
             They are written in C++, to learn how compilers work. Change a program and run it. Everything happens in
             your browser, and nothing you type is sent anywhere.
           </p>
         </header>
 
-        <nav aria-label="Languages" className="-mx-6 overflow-x-auto border-b border-white/15 px-6 md:mx-0 md:px-0">
+        <nav aria-label="Languages" className="-mx-6 overflow-x-auto border-b border-border-strong px-6 md:mx-0 md:px-0">
           <ul className="flex gap-6">
             {languages.map(({ id, name }) => (
               <li key={id}>
@@ -216,7 +216,7 @@ const Playground = () => {
                   href={`#${id}`}
                   aria-current={id === language.id ? 'page' : undefined}
                   className={`block border-b-2 py-3 font-medium ${focus} ${
-                    id === language.id ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'
+                    id === language.id ? 'border-foreground text-foreground' : 'border-transparent text-foreground-muted hover:text-foreground'
                   }`}
                 >
                   {name}
@@ -226,11 +226,11 @@ const Playground = () => {
           </ul>
         </nav>
 
-        <p className="max-w-3xl text-white/80">
+        <p className="max-w-3xl text-foreground-soft">
           {language.summary} {language.credit}{' '}
           <a
             href={`https://github.com/priyanshukumarsinha/${language.name}`}
-            className={`rounded underline underline-offset-4 hover:text-white ${focus}`}
+            className={`rounded underline underline-offset-4 hover:text-foreground ${focus}`}
           >
             Read the {language.name} code
           </a>

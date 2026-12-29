@@ -9,7 +9,7 @@ const SectionTItle = ({ children }: { children: ReactNode }) => {
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.8 }}
-      className="mb-5 md:mb-7 block overflow-hidden pb-1 text-xl md:text-2xl font-bold tracking-tight text-white opacity-90"
+      className="mb-5 md:mb-7 block overflow-hidden pb-1 text-xl md:text-2xl font-bold tracking-tight text-foreground opacity-90"
     >
       <motion.span
         className="block"

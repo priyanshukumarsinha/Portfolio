@@ -15,7 +15,7 @@ const Intro = () => {
     <SectionContainer>
       {/* The sentence lights up word by word */}
       <motion.p
-        className="max-w-2xl text-balance text-xl md:text-3xl font-medium leading-snug md:leading-snug tracking-tight text-white"
+        className="max-w-2xl text-balance text-xl md:text-3xl font-medium leading-snug md:leading-snug tracking-tight text-foreground"
         initial="hidden"
         whileInView="shown"
         variants={{ shown: { transition: { staggerChildren: 0.05, delayChildren: 0.4 } } }}
@@ -24,7 +24,7 @@ const Intro = () => {
         {line.split(' ').map((word, index) => (
           <motion.span
             key={index}
-            className={highlight.includes(word) ? 'font-semibold text-green-400' : undefined}
+            className={highlight.includes(word) ? 'font-semibold text-highlight' : undefined}
             variants={{ hidden: { opacity: 0.2 }, shown: { opacity: 1 } }}
           >
             {word}{' '}
@@ -44,17 +44,17 @@ const Intro = () => {
             {/* Each line draws itself from the left */}
             <motion.span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px origin-left bg-white/12"
+              className="absolute inset-x-0 top-0 h-px origin-left bg-surface-strong"
               variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 0.7, ease: 'easeOut' } } }}
             />
             <motion.dt
-              className="shrink-0 text-base md:text-lg font-medium text-white"
+              className="shrink-0 text-base md:text-lg font-medium text-foreground"
               variants={{ hidden: { opacity: 0, y: 8 }, shown: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
             >
               {name}
             </motion.dt>
             <motion.dd
-              className="text-right text-sm md:text-base text-white/60"
+              className="text-right text-sm md:text-base text-foreground-muted"
               variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.5, delay: 0.15 } } }}
             >
               {tools}

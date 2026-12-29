@@ -55,18 +55,18 @@ const Commits = ({ commits }: Props) => {
 
   return (
     <figure>
-      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm text-white/60 tabular-nums">
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm text-foreground-muted tabular-nums">
         <span>
           {plural(total)} since {names(commits[0][0], 'long')}
         </span>
         <span>
           {picked === null && 'Busiest: '}
-          {names(months[shown].month, 'short')}, <span className="text-white/90">{plural(months[shown].count)}</span>
+          {names(months[shown].month, 'short')}, <span className="text-foreground-strong">{plural(months[shown].count)}</span>
         </span>
       </figcaption>
       <div
         aria-hidden="true"
-        className="relative mt-4 h-28 touch-pan-y border-b border-white/15"
+        className="relative mt-4 h-28 touch-pan-y border-b border-border-strong"
         onPointerMove={pick}
         onPointerDown={pick}
         onPointerLeave={() => setPicked(null)}
@@ -82,8 +82,8 @@ const Commits = ({ commits }: Props) => {
         >
           <defs>
             <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#4ade80" stopOpacity="0.28" />
-              <stop offset="1" stopColor="#4ade80" stopOpacity="0" />
+              <stop offset="0" className="[stop-color:var(--highlight)]" stopOpacity="0.28" />
+              <stop offset="1" className="[stop-color:var(--highlight)]" stopOpacity="0" />
             </linearGradient>
           </defs>
           <motion.path
@@ -94,7 +94,7 @@ const Commits = ({ commits }: Props) => {
           <motion.path
             d={line}
             fill="none"
-            stroke="#4ade80"
+            className="stroke-highlight"
             strokeWidth="2"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -105,13 +105,13 @@ const Commits = ({ commits }: Props) => {
             }}
           />
         </motion.svg>
-        {picked !== null && <span className="absolute inset-y-0 w-px bg-white/25" style={{ left: `${spots[shown].x}%` }} />}
+        {picked !== null && <span className="absolute inset-y-0 w-px bg-mark-off" style={{ left: `${spots[shown].x}%` }} />}
         <span
-          className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-2 ring-[#0a0a0a] transition-[left,top] duration-150"
+          className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ring-2 ring-background transition-[left,top] duration-150"
           style={{ left: `${spots[shown].x}%`, top: `${spots[shown].y}%` }}
         />
       </div>
-      <p aria-hidden="true" className="mt-2 flex justify-between text-sm text-white/60">
+      <p aria-hidden="true" className="mt-2 flex justify-between text-sm text-foreground-muted">
         <span>{names(months[0].month, 'short')}</span>
         <span>{names(months[months.length - 1].month, 'short')}</span>
       </p>
