@@ -12,9 +12,10 @@ test('now: the date is real and not in the future', () => {
 
 test('now: every item is complete', () => {
   assert.equal(new Set(now.map(({ label }) => label)).size, now.length)
-  for (const { label, title, text, link, progress } of now) {
+  for (const { label, title, text, link, progress, week } of now) {
     assert.ok(label && title && text, label)
     if (link) assert.match(link.href, /^https:\/\//, label)
     if (progress) assert.ok(progress.done >= 0 && progress.done <= progress.total && progress.total > 0, label)
+    if (week) assert.equal(new Set(week.map(({ day }) => day)).size, 7, label)
   }
 })

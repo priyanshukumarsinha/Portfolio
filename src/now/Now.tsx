@@ -2,6 +2,8 @@ import { MotionConfig, motion } from 'motion/react'
 import { now, updated } from '../data/now'
 import Drawing from './Drawing'
 import Progress from './Progress'
+import Tasks from './Tasks'
+import WeekPlan from './WeekPlan'
 
 const updatedText = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -60,7 +62,7 @@ const Now = () => {
           </motion.div>
 
           <div className="mt-12 md:mt-16">
-            {now.map(({ label, title, text, link, progress, drawing }) => (
+            {now.map(({ label, title, text, tasks, link, progress, week, drawing }) => (
               <section key={label}>
                 <motion.div
                   className="h-px origin-left bg-white/10"
@@ -85,7 +87,9 @@ const Now = () => {
                       <Drawing name={drawing} />
                     </div>
                     <p className="mt-2 text-base leading-relaxed text-white/70">{text}</p>
+                    {tasks && <Tasks tasks={tasks} />}
                     {progress && <Progress {...progress} />}
+                    {week && <WeekPlan week={week} />}
                     {link && (
                       <a href={link.href} className="group mt-4 inline-block text-sm">
                         <span className={linkClass}>{link.label}</span>
