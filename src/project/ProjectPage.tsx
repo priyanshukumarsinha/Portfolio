@@ -5,11 +5,14 @@ import { FaLinkedin, FaRegNewspaper } from 'react-icons/fa6'
 import { projects } from '../data/projects'
 import { otherArticles, writingAbout, type Writing } from '../data/writing'
 import { BackLink, MoreLink, Reveal, Title } from '../now/ui'
+import Commits from './Commits'
 import Player from './Player'
 import Tree, { type Folder } from './Tree'
 
 interface Repository {
   updated: string
+  // [month, commits], only the months that have any
+  commits: [string, number][]
   languages: [string, number][]
   tree: Folder
   // made from the README by scripts/content.mjs, which drops any HTML in it
@@ -129,6 +132,15 @@ const ProjectPage = () => {
               ))}
             </p>
           </section>
+
+          {repository && (
+            <section className="mt-14">
+              <h2 className={heading}>GitHub activity</h2>
+              <Reveal className="mt-4">
+                <Commits commits={repository.commits} />
+              </Reveal>
+            </section>
+          )}
 
           {repository && (
             <section className="mt-14">

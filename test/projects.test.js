@@ -31,8 +31,13 @@ test('projects: every page has its video and its repository', () => {
   for (const { slug, title } of projects) {
     assert.match(slug, /^[a-z]+(-[a-z]+)*$/, title)
     assert.ok(existsSync(`public/videos/${slug}.mp4`), title)
-    const { tree, languages, readme } = JSON.parse(readFileSync(`public/repos/${slug}.json`, 'utf8'))
+    const { tree, commits, languages, readme } = JSON.parse(readFileSync(`public/repos/${slug}.json`, 'utf8'))
     assert.ok(tree.count > 0 && languages.length > 0, title)
+    assert.ok(commits.length > 0, title)
+    commits.forEach(([month, count], index) => {
+      assert.match(month, /^\d{4}-(0[1-9]|1[0-2])$/, title)
+      assert.ok(count > 0 && (!index || month > commits[index - 1][0]), `${title}: ${month}`)
+    })
     assert.doesNotMatch(readme, /<script|<img|javascript:|\son\w+=/i, title)
     // settings files can hold real keys, so they are never listed
     assert.doesNotMatch(JSON.stringify(tree), /\.env/, title)
