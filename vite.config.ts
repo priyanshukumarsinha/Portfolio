@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, "index.html"),
         playground: path.resolve(__dirname, "playground/index.html"),
+        now: path.resolve(__dirname, "now/index.html"),
       },
     },
   },
