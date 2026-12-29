@@ -14,7 +14,7 @@ export const books: Book[] = [
     author: 'J.K. Rowling',
     language: 'English',
     note: 'Reading now',
-    chapter: { number: 3, total: 17, name: 'The Letters from No One' },
+    chapter: { number: 5, total: 17, name: 'Diagon Alley' },
   },
   {
     title: "Harry Potter and the Philosopher's Stone",
