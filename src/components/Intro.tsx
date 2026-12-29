@@ -1,12 +1,12 @@
 import { motion } from 'motion/react'
 import SectionContainer from './SectionContainer'
 
-const line = 'I design and build banking interfaces and the agentic AI systems behind them.'
+const line = 'I build AI agents for banking, from the backend logic to the interface people use.'
 
 const focus = [
-  { name: 'Micro frontends', tools: 'React, TypeScript, BFF' },
-  { name: 'Agentic AI', tools: 'LangChain, Langflow, RAG' },
-  { name: 'Compilers', tools: 'C++, parsing, scheduling' },
+  { name: 'AI agents', tools: 'LangChain, Langflow, RAG' },
+  { name: 'Agent interfaces', tools: 'AG-UI, A2UI, React' },
+  { name: 'Micro frontends', tools: 'TypeScript, BFF, shared SDK' },
 ]
 
 const Intro = () => {

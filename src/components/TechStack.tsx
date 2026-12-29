@@ -3,7 +3,8 @@ import SectionContainer from './SectionContainer'
 import HeadingDiv from './HeadingDiv'
 import Tags from './Tags'
 import { TbBrandTypescript, TbBrandNextjs } from "react-icons/tb"
-import { FaReact, FaGit, FaNodeJs, FaPython } from "react-icons/fa"
+import { BookOpenText, Bot, Link, Radio, Workflow } from 'lucide-react'
+import { FaReact, FaGit, FaNodeJs } from "react-icons/fa"
 import { RiTailwindCssLine, RiGithubLine } from "react-icons/ri"
 import { SiExpress, SiHono, SiPostgresql, SiMongodb, SiPrisma, SiDocker, SiVercel } from "react-icons/si"
 import type { JSX } from 'react'
@@ -14,15 +15,17 @@ type TechItem = {
 }
 
 const techStack: TechItem[] = [
+  { icon: <Bot className="size-4.5" />, name: "Agentic AI" },
+  { icon: <BookOpenText className="size-4.5" />, name: "RAG" },
+  { icon: <Link className="size-4.5" />, name: "LangChain" },
+  { icon: <Workflow className="size-4.5" />, name: "Langflow" },
+  { icon: <Radio className="size-4.5" />, name: "AG-UI" },
   { icon: <FaReact className="text-lg" />, name: "React.js" },
   { icon: <TbBrandTypescript className="text-lg" />, name: "TypeScript" },
   { icon: <FaReact className="text-lg" />, name: "React Native" },
   { icon: <FaNodeJs className="text-lg" />, name: "Node.js" },
   { icon: <SiHono className="text-lg" />, name: "Hono" },
   { icon: <SiExpress className="text-lg" />, name: "Express.js" },
-  { icon: <FaPython className="text-lg" />, name: "LangChain" },
-  { icon: <FaPython className="text-lg" />, name: "Langflow" },
-  { icon: <FaPython className="text-lg" />, name: "Agentic AI" },
   { icon: <SiPostgresql className="text-lg" />, name: "PostgreSQL" },
   { icon: <SiPrisma className="text-lg" />, name: "Prisma ORM" },
   { icon: <SiMongodb className="text-lg" />, name: "MongoDB" },

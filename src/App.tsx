@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { MotionConfig, motion } from 'motion/react'
 import Projects from './components/Projects'
 // import FindMeHere from './components/FindMeHere'
@@ -13,6 +14,13 @@ import LatestBlogs from './components/LatestBlogs'
 import Posts from './components/Posts'
 
 const App = () => {
+  // The browser looks for the part named in the address, such as #projects,
+  // before React has drawn it. So go there once it exists
+  useEffect(() => {
+    const { hash } = window.location
+    if (hash.length > 1) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <MotionConfig reducedMotion="user">
       <div className='relative flex justify-center items-center bg-[#0a0a0a] min-h-screen pb-30'>

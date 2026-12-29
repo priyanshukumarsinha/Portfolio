@@ -19,10 +19,10 @@ const jobs: Job[] = [
     period: 'Aug 2026 – Present',
     isCurrent: true,
     work: [
-      { icon: LayoutGrid, text: 'Developed a micro frontend proof of concept' },
       { icon: Waypoints, text: 'Developed an intent classification agent for a banking chatbot' },
       { icon: BookOpenText, text: 'Built a RAG assistant for front-end teams of 100+ members' },
       { icon: Radio, text: 'Migrated the chatbot to AG-UI and integrated A2UI' },
+      { icon: LayoutGrid, text: 'Developed a micro frontend proof of concept' },
     ],
   },
   {

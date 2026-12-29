@@ -8,6 +8,7 @@ export interface Project {
   details: string[]
   tags: string[]
   link: string
+  // in public/projects. Some office networks block GitHub, so photos are never loaded from there
   imageUrl: string
   // shown as a label, so nobody mistakes unfinished work for finished work
   status?: 'In progress' | 'Team project'
@@ -24,8 +25,6 @@ export const matches = ({ title, words = [title] }: Project, text: string) =>
   words.some((word) => new RegExp(`\\b${word.replace(/[\s-]+/g, '[\\s-]*')}\\b`, 'i').test(text))
 
 const repo = (name: string) => `https://github.com/priyanshukumarsinha/${name}`
-const image = (name: string) =>
-  `https://raw.githubusercontent.com/priyanshukumarsinha/${name}/main/project.png`
 
 // Kept in the code on purpose. Reading pinned repositories from the browser
 // needs a GitHub token, and anything the browser can read is public.
@@ -39,7 +38,7 @@ export const projects: Project[] = [
       'Posts are saved as blocks of data from Editor.js, not as one piece of HTML.',
     ],
     link: repo('Vichaar'),
-    imageUrl: image('Vichaar'),
+    imageUrl: '/projects/vichaar.jpg',
     tags: ['React.js', 'TypeScript', 'Hono', 'PostgreSQL', 'Cloudflare Workers'],
     action: { label: 'Open', href: 'https://vichaar-rose.vercel.app/' },
   },
@@ -53,7 +52,7 @@ export const projects: Project[] = [
       'Tested against a second scheduler written in a different way, with 400 random programs.',
     ],
     link: repo('SchedLang'),
-    imageUrl: image('SchedLang'),
+    imageUrl: '/projects/schedlang.jpg',
     tags: ['C++', 'Compiler Design', 'Scheduling'],
     action: { label: 'Try it', href: 'https://schedlang.vercel.app/' },
   },
@@ -67,7 +66,7 @@ export const projects: Project[] = [
       'Load tested with 1,000 clients at once and no errors. The server and the test shared one 2-core machine.',
     ],
     link: repo('HTTP-Server'),
-    imageUrl: image('HTTP-Server'),
+    imageUrl: '/projects/http-server.jpg',
     tags: ['C', 'Sockets', 'POSIX Threads', 'Docker'],
   },
   {
@@ -98,7 +97,7 @@ export const projects: Project[] = [
       'In review: the scanner refuses private addresses, so it cannot be used to reach the server it runs on.',
     ],
     link: repo('WebShield'),
-    imageUrl: image('WebShield'),
+    imageUrl: '/projects/webshield.jpg',
     tags: ['React.js', 'TypeScript', 'Node.js', 'Express.js'],
   },
   {
@@ -112,7 +111,7 @@ export const projects: Project[] = [
       'Tested with 400 random programs, compared with the same sums in Python.',
     ],
     link: repo('AutoLang'),
-    imageUrl: image('AutoLang'),
+    imageUrl: '/projects/autolang.jpg',
     tags: ['C++', 'Type Checking', 'Interpreter'],
     action: { label: 'Try it', href: '/playground/#autolang' },
   },
@@ -126,7 +125,7 @@ export const projects: Project[] = [
       'Tested with 302 random programs that match Python exactly.',
     ],
     link: repo('SignalLang'),
-    imageUrl: image('SignalLang'),
+    imageUrl: '/projects/signallang.jpg',
     tags: ['C++', 'Compiler Design', 'Optimization'],
     action: { label: 'Try it', href: '/playground/#signallang' },
   },
@@ -140,7 +139,7 @@ export const projects: Project[] = [
       'The tests build and run the C++ that it writes.',
     ],
     link: repo('SensorLang'),
-    imageUrl: image('SensorLang'),
+    imageUrl: '/projects/sensorlang.jpg',
     tags: ['C++', 'Code Generation'],
     action: { label: 'Try it', href: '/playground/#sensorlang' },
   },
@@ -169,7 +168,7 @@ export const projects: Project[] = [
       'In review: orders with payment on delivery, order history and a page for the owner.',
     ],
     link: repo('restarurantapp'),
-    imageUrl: image('restarurantapp'),
+    imageUrl: '/projects/restaurant.jpg',
     tags: ['React.js', 'Redux Toolkit', 'Firebase'],
   },
 ]
