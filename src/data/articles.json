@@ -1,0 +1,36 @@
+[
+  {
+    "title": "What is NLP? How Does it Work?",
+    "date": "2025-09-21",
+    "href": "https://repeat-seven.vercel.app/2377690",
+    "projects": []
+  },
+  {
+    "title": "What is Generative AI? A Comprehensive Beginner’s Guide",
+    "date": "2025-09-21",
+    "href": "https://repeat-seven.vercel.app/2373940",
+    "projects": []
+  },
+  {
+    "title": "Is Your Node.js App Ready for Millions of Users? Uncover Scalable Strategies for High-Traffic Succes.",
+    "date": "2025-09-21",
+    "href": "https://repeat-seven.vercel.app/2295989",
+    "projects": []
+  },
+  {
+    "title": "Optimizing Concurrent Requests in C++: Lessons from My HTTP Server Project",
+    "date": "2025-01-09",
+    "href": "https://repeat-seven.vercel.app/2189343",
+    "projects": [
+      "http-server"
+    ]
+  },
+  {
+    "title": "Think That Website Looks Safe? Meet WebShield, Your Cybersecurity Ally!",
+    "date": "2025-01-02",
+    "href": "https://repeat-seven.vercel.app/2184952",
+    "projects": [
+      "webshield"
+    ]
+  }
+]

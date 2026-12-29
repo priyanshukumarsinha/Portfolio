@@ -7,7 +7,7 @@ interface Job {
   role: string
   period: string
   isCurrent?: boolean
-  // a few words each. The full story is in the resume
+  // one line each, in the words of the resume, which has the full story
   work: { icon: LucideIcon; text: string }[]
 }
 
@@ -19,19 +19,19 @@ const jobs: Job[] = [
     period: 'Aug 2026 – Present',
     isCurrent: true,
     work: [
-      { icon: LayoutGrid, text: 'Many apps, one page' },
-      { icon: Waypoints, text: 'An agent that routes requests' },
-      { icon: BookOpenText, text: 'Answers from our own docs, for teams of 100+' },
-      { icon: Radio, text: 'Agents that show real UI' },
+      { icon: LayoutGrid, text: 'Developed a micro frontend proof of concept' },
+      { icon: Waypoints, text: 'Developed an intent classification agent for a banking chatbot' },
+      { icon: BookOpenText, text: 'Built a RAG assistant for front-end teams of 100+ members' },
+      { icon: Radio, text: 'Migrated the chatbot to AG-UI and integrated A2UI' },
     ],
   },
   {
     role: 'Product Engineer Intern',
     period: 'Feb – Jul 2026',
     work: [
-      { icon: MessageSquareText, text: 'A deposit agent, demoed to banks' },
-      { icon: Calculator, text: 'The service behind its numbers' },
-      { icon: Package, text: 'Web chat as its own package' },
+      { icon: MessageSquareText, text: 'Developed a conversational AI agent for Ladder CDs, demonstrated to banks' },
+      { icon: Calculator, text: 'Engineered the APY and deposit allocation service' },
+      { icon: Package, text: 'Extracted the web chat into a standalone package' },
     ],
   },
 ]
@@ -89,7 +89,7 @@ const Experience = () => {
                   >
                     <Icon className="size-4.5 transition-transform group-hover:scale-115" />
                   </motion.span>
-                  {text}
+                  <span className="text-pretty">{text}</span>
                 </motion.li>
               ))}
             </ul>

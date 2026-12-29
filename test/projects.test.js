@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { projects } from '../src/data/projects.ts'
+import { matches, projects } from '../src/data/projects.ts'
+import { otherArticles, writingAbout } from '../src/data/writing.ts'
 
 test('projects: every picture and page on this site exists', () => {
   const playground = readFileSync('src/playground/languages.ts', 'utf8')
@@ -22,4 +23,27 @@ test('projects: each one says how it works, and links to its code', () => {
     assert.ok(details.length >= 2 && tags.length > 0, title)
     assert.match(link, /^https:\/\/github\.com\/priyanshukumarsinha\/\w/, title)
   }
+})
+
+test('projects: every page has its video and its repository', () => {
+  assert.equal(new Set(projects.map(({ slug }) => slug)).size, projects.length)
+  for (const { slug, title } of projects) {
+    assert.match(slug, /^[a-z]+(-[a-z]+)*$/, title)
+    assert.ok(existsSync(`public/videos/${slug}.mp4`), title)
+    const { tree, languages, readme } = JSON.parse(readFileSync(`public/repos/${slug}.json`, 'utf8'))
+    assert.ok(tree.count > 0 && languages.length > 0, title)
+    assert.doesNotMatch(readme, /<script|<img|javascript:|\son\w+=/i, title)
+    // settings files can hold real keys, so they are never listed
+    assert.doesNotMatch(JSON.stringify(tree), /\.env/, title)
+  }
+})
+
+test('projects: writing is matched by the name of the project', () => {
+  const find = (name) => projects.find(({ title }) => title === name)
+  assert.ok(matches(find('RainCheck'), 'We showed raincheck at a conference'))
+  assert.ok(matches(find('HTTP Server'), 'my HTTP-server in C'))
+  assert.ok(!matches(find('Repeat'), 'repeat this step'))
+  assert.ok(!matches(find('AutoLang'), 'autolanguage'))
+  assert.ok(writingAbout(find('WebShield')).some(({ from }) => from === 'Article'))
+  assert.ok(otherArticles(find('WebShield'), 3).every(({ title }) => !title.includes('WebShield')))
 })

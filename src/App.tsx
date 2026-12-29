@@ -10,6 +10,7 @@ import Experience from './components/Experience'
 import Achievements from './components/Achievements'
 import CTA from './components/CTA'
 import LatestBlogs from './components/LatestBlogs'
+import Posts from './components/Posts'
 
 const App = () => {
   return (
@@ -33,6 +34,7 @@ const App = () => {
           <Experience />
           <Projects />
           <LatestBlogs />
+          <Posts />
           <TechStack />
           <Achievements />
           <CTA />
