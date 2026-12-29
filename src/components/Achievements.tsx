@@ -8,41 +8,20 @@ interface Achievement {
   title: string
   description: string
   icon: JSX.Element
-  year?: string
 }
 
 const achievements: Achievement[] = [
-  {
-    icon: <FaAward className="text-lg" />,
-    title: "GEM Award - EdgeVerve Systems",
-    description: "Received the GEM Award for internship contributions in 2026"
-  },
-  {
-    icon: <FaTrophy className="text-lg" />,
-    title: "Top 5 Position - Hack-o-Rama 2024",
-    description: "Secured top 5 among 35 teams in Hack-o-Rama 2024"
-  },
-  {
-    icon: <FaTrophy className="text-lg" />,
-    title: "Top 100 Projects - SMVIET Hackathon",
-    description: "Selected among top 100 projects out of 500+ participants at SMVIET Puducherry organized by OX.day"
-  },
-  {
-    icon: <FaBookmark className="text-lg" />,
-    title: "RainCheck Presentation",
-    description: "Presented RainCheck at DSI-DMMES-2026 International Conference hosted by Dayananda Sagar College of Engineering"
-  },
-  {
-    icon: <FaAward className="text-lg" />,
-    title: "Published Research Paper",
-    description: "Co-authored 'Modern JavaScript Frameworks and Libraries: A Comprehensive Survey Study' published in International Journal of Research Publication and Reviews (July 2024)"
-  }
+  { icon: <FaAward className="text-lg" />, title: 'GEM Award', description: 'EdgeVerve Systems, 2026' },
+  { icon: <FaTrophy className="text-lg" />, title: 'Top 5 of 35 teams', description: 'Hack-o-Rama 2024' },
+  { icon: <FaTrophy className="text-lg" />, title: 'Top 100 projects', description: 'SMVIET Hackathon' },
+  { icon: <FaBookmark className="text-lg" />, title: 'Conference talk', description: 'RainCheck, DSI-DMMES 2026' },
+  { icon: <FaAward className="text-lg" />, title: 'Published paper', description: 'JavaScript frameworks, 2024' },
 ]
 
 const Achievements = () => {
   return (
     <SectionContainer>
-      <HeadingDiv heading="Achievements & Certifications" />
+      <HeadingDiv heading="Achievements" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
         {achievements.map((achievement, idx) => (
           <motion.div
@@ -54,12 +33,19 @@ const Achievements = () => {
             className="group border border-white/10 rounded-lg p-4 md:p-5 hover:border-white/20 transition-all duration-300 bg-gradient-to-br from-white/4 to-transparent"
           >
             <div className="flex gap-3 items-start mb-2">
-              <div className="text-amber-400 mt-0.5 text-sm md:text-base flex-shrink-0">{achievement.icon}</div>
-              <h3 className="text-sm md:text-base font-semibold text-white line-clamp-2">
+              <motion.div
+                className="text-amber-400 mt-0.5 text-sm md:text-base flex-shrink-0"
+                whileInView={{ rotate: [0, -14, 10, -5, 0] }}
+                transition={{ duration: 0.7, delay: 0.35 + (idx % 2) * 0.1 }}
+                viewport={{ once: true, amount: 1 }}
+              >
+                {achievement.icon}
+              </motion.div>
+              <h3 className="text-base md:text-lg font-semibold text-white line-clamp-2">
                 {achievement.title}
               </h3>
             </div>
-            <p className="text-xs md:text-sm text-white/60">
+            <p className="text-sm text-white/60">
               {achievement.description}
             </p>
           </motion.div>

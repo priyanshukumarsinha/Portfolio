@@ -6,7 +6,7 @@ import { Reveal } from '../ui'
 import Page from './Page'
 
 const ReadingPage = () => (
-  <Page title="Reading" intro="My bookshelf: what I am reading, and what I have read.">
+  <Page title="Reading" intro="My bookshelf.">
     <Reveal className="mt-10">
       <ReadingScene />
     </Reveal>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
+import Letters from '../components/Letters'
 import { linkClass, rise } from './styles'
 
 const arrowClass = 'inline-block text-white/60 transition-transform duration-200'
@@ -25,19 +26,8 @@ export const MoreLink = ({ href, children }: { href: string; children: ReactNode
 // A page title that comes in letter by letter
 export const Title = ({ text, children }: { text: string; children?: ReactNode }) => (
   <h1 className="mt-12 md:mt-16 flex items-center gap-4 text-3xl md:text-5xl font-bold text-white tracking-tight">
-    <span className="sr-only">{text}</span>
-    <span aria-hidden="true" className="flex">
-      {[...text].map((letter, index) => (
-        <motion.span
-          key={index}
-          className="inline-block"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 + (index * 0.3) / text.length, ease: 'easeOut' }}
-        >
-          {letter}
-        </motion.span>
-      ))}
+    <span>
+      <Letters text={text} />
     </span>
     {children}
   </h1>

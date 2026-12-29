@@ -1,28 +1,50 @@
 import { motion } from 'motion/react'
 import SectionContainer from './SectionContainer'
+import { Compiler, Pieces, Router } from './WorkDrawings'
+
+const line = 'I build banking apps and the AI agents behind them.'
+
+const work = [
+  { name: 'Micro frontends', Drawing: Pieces },
+  { name: 'AI agents', Drawing: Router },
+  { name: 'Small languages', Drawing: Compiler },
+]
 
 const Intro = () => {
   return (
     <SectionContainer>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="text-base md:text-lg text-white/70 flex flex-col gap-5 md:gap-6 leading-relaxed"
+      {/* The sentence lights up word by word */}
+      <motion.p
+        className="max-w-xl text-2xl md:text-4xl font-semibold leading-snug tracking-tight text-white"
+        initial="hidden"
+        whileInView="shown"
+        variants={{ shown: { transition: { staggerChildren: 0.07, delayChildren: 0.4 } } }}
+        viewport={{ once: true, amount: 0.5 }}
       >
-        <p>
-          I'm a Product Engineer at EdgeVerve Systems, building banking workflows and conversational AI systems. I specialize in <span className="text-white font-semibold">React.js, TypeScript, and Agentic AI</span>, crafting intelligent, user-centric interfaces for complex financial workflows.
-        </p>
-        
-        <p>
-          My current focus is <span className="text-white font-semibold">micro frontends and the AI agents behind a banking chatbot</span>. Recent work includes an intent classification agent that routes requests to specialized AI agents, and a RAG assistant that gives front-end teams self-service support.
-        </p>
-        
-        <p>
-          When I'm not shipping features, I'm exploring distributed systems through compilers, leading technical documentation efforts, or diving deep into modern AI frameworks. I believe in clean code, thoughtful design, and building products that matter.
-        </p>
-      </motion.div>
+        {line.split(' ').map((word, index) => (
+          <motion.span key={index} variants={{ hidden: { opacity: 0.2 }, shown: { opacity: 1 } }}>
+            {word}{' '}
+          </motion.span>
+        ))}
+      </motion.p>
+
+      <ul className="mt-8 md:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        {work.map(({ name, Drawing }, index) => (
+          <motion.li
+            key={name}
+            className="rounded-lg border border-white/10 bg-gradient-to-br from-white/4 to-transparent p-4 flex items-center gap-5 sm:block"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: index * 0.08 }}
+            viewport={{ once: true }}
+          >
+            <div className="w-32 shrink-0 sm:w-full">
+              <Drawing />
+            </div>
+            <p className="text-base font-medium text-white/80 sm:mt-3 sm:text-center">{name}</p>
+          </motion.li>
+        ))}
+      </ul>
     </SectionContainer>
   )
 }

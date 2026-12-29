@@ -1,5 +1,6 @@
 export interface Project {
   title: string
+  // one short line, 50 characters at most
   description: string
   // how it is built, in the order worth reading
   details: string[]
@@ -21,8 +22,7 @@ const image = (name: string) =>
 export const projects: Project[] = [
   {
     title: 'Vichaar',
-    description:
-      'A full-stack blogging platform with accounts, a rich-text editor, public profiles and a REST API.',
+    description: 'A full-stack blogging platform.',
     details: [
       'The site is React and TypeScript on Vercel. The API is Hono on Cloudflare Workers, with Prisma and PostgreSQL.',
       'Posts are saved as blocks of data from Editor.js, not as one piece of HTML.',
@@ -34,8 +34,7 @@ export const projects: Project[] = [
   },
   {
     title: 'SchedLang',
-    description:
-      'A small language for describing real-time tasks. It shows when each task runs and which deadlines are missed.',
+    description: 'See which real-time task will be late.',
     details: [
       'Written from scratch: a lexer, an LL(1) recursive descent parser, a syntax tree and a scheduler.',
       'Compares two methods, highest priority first and earliest deadline first, on the same tasks.',
@@ -48,7 +47,7 @@ export const projects: Project[] = [
   },
   {
     title: 'HTTP Server',
-    description: 'A web server written in C with sockets and threads, and no libraries. It serves the files in any folder.',
+    description: 'A web server in plain C, with no libraries.',
     details: [
       'A pool of worker threads takes clients from a queue, guarded by a lock and a condition variable.',
       'Blocks every path that leads outside its folder, and drops clients that stay silent.',
@@ -60,10 +59,10 @@ export const projects: Project[] = [
   },
   {
     title: 'RainCheck',
-    description:
-      'Works out whether collecting rainwater is worth it for a home, from its roof, its tank and its local rain. Built with Sneha.',
+    description: 'Is collecting rainwater worth it for your home?',
     status: 'In progress',
     details: [
+      'Built with Sneha.',
       'Follows the tank day by day over ten years of real rainfall for the exact place.',
       'The score decides the result. The AI only explains it, and its key stays on the server.',
       'In review: the version shown here, with saved reports and a roof you can draw on a map.',
@@ -74,8 +73,7 @@ export const projects: Project[] = [
   },
   {
     title: 'WebShield',
-    description:
-      'Checks how risky a website looks, using DNS, WHOIS, TLS, Safe Browsing and VirusTotal, and explains the score.',
+    description: 'How risky does this website look?',
     status: 'In progress',
     details: [
       'A hackathon project, built in a team.',
@@ -88,8 +86,7 @@ export const projects: Project[] = [
   },
   {
     title: 'AutoLang',
-    description:
-      'A small language for how a car should react to its sensors. It checks a program, then runs it step by step.',
+    description: 'A language for how cars react to their sensors.',
     status: 'Team project',
     details: [
       'A lexer, a parser, a type checker and an interpreter, written in C++17 with Utkarsh Khare.',
@@ -103,8 +100,7 @@ export const projects: Project[] = [
   },
   {
     title: 'SignalLang',
-    description:
-      'A small language for signal formulas. It turns them into simple steps, then makes the steps shorter without changing the result.',
+    description: 'Signal formulas, in fewer steps.',
     details: [
       'Produces three-address code and removes the steps that nothing uses. Its example goes from 14 steps to 5.',
       'A run option compares the results before and after the clean-up.',
@@ -117,8 +113,7 @@ export const projects: Project[] = [
   },
   {
     title: 'SensorLang',
-    description:
-      'A tiny language for sensor scripts. Its compiler writes a C++ program that builds and runs.',
+    description: 'Sensor scripts, turned into C++.',
     details: [
       'A first compiler with every stage in place: lexer, parser and code output.',
       'Reports all mistakes together, each with its line, instead of stopping at the first.',
@@ -131,7 +126,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Repeat',
-    description: 'A calm reader for dev.to articles, without the feed and the noise around them.',
+    description: 'dev.to articles, without the noise.',
     status: 'In progress',
     details: [
       'Reads articles from the public dev.to API in the browser. There is no server and no account.',
@@ -144,7 +139,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Restaurant App',
-    description: 'A food ordering site with a live menu, a saved cart and Google sign-in.',
+    description: 'Food ordering with a live menu.',
     status: 'In progress',
     details: [
       'Redux Toolkit holds the cart. Firebase holds the menu and the accounts.',

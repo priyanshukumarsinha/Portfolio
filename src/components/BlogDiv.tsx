@@ -4,7 +4,6 @@ import { motion } from 'motion/react';
 
 interface BlogProps {
     title: string;
-    description: string;
     link: string;
 }
 
@@ -17,12 +16,9 @@ const BlogDiv = ({blog}:{blog:BlogProps}) => {
     >
       <div className="flex justify-between items-start gap-3 w-full">
         <div className="flex flex-col gap-2 flex-1 min-w-0">
-          <h3 className="font-semibold text-sm md:text-base text-white truncate group-hover:text-white/90 transition-colors">
+          <h3 className="font-semibold text-sm md:text-base text-white group-hover:text-white/90 transition-colors">
             {blog.title}
           </h3>
-          <p className="text-xs md:text-sm text-white/60 line-clamp-2">
-            {blog.description}
-          </p>
         </div>
 
         {/* Arrow Icon */}

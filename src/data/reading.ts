@@ -13,13 +13,13 @@ export const books: Book[] = [
     title: "Harry Potter and the Philosopher's Stone",
     author: 'J.K. Rowling',
     language: 'English',
-    note: 'Reading it now, for the first time in English.',
+    note: 'Reading now',
     chapter: { number: 3, total: 17, name: 'The Letters from No One' },
   },
   {
     title: "Harry Potter and the Philosopher's Stone",
     author: 'J.K. Rowling',
     language: 'Hindi',
-    note: 'The one I read as a child. I have ordered a copy.',
+    note: 'Read as a child',
   },
 ]

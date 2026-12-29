@@ -9,7 +9,7 @@ function HeadingDiv({heading, moreTitle, moreLink}: {heading: string, moreTitle?
         </SectionTItle>
         {
             moreTitle && (
-                <a href={moreLink} target="_blank" rel="noopener noreferrer">
+                <a href={moreLink} target="_blank" rel="noopener noreferrer" className="mb-5 md:mb-7">
                     <div className='flex items-center gap-2 cursor-pointer group flex-shrink-0'>
                         <p className="text-white/70 underline underline-offset-4 text-base md:text-lg font-medium decoration-gray-600 hover:decoration-white hover:text-white/90 transition-all">
                             {moreTitle}

@@ -32,7 +32,7 @@ const Now = () => {
               </span>
             </Title>
             <p className="mt-4 text-base md:text-lg text-white/70">
-              What I am doing these days. Last updated on <time dateTime={updated}>{updatedText}</time>.
+              Updated <time dateTime={updated}>{updatedText}</time>
             </p>
           </motion.div>
 
@@ -61,7 +61,7 @@ const Now = () => {
                       <h2 className="text-lg md:text-xl font-semibold text-white">{title}</h2>
                       {drawing && <Drawing name={drawing} />}
                     </div>
-                    <p className="mt-2 text-base leading-relaxed text-white/70">{text}</p>
+                    {text && <p className="mt-2 text-base leading-relaxed text-white/70">{text}</p>}
                     {tasks && <Tasks tasks={tasks} />}
                     {progress && <Progress {...progress} />}
                     {chapter && (

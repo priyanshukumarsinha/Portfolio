@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { MotionConfig, motion } from 'motion/react'
 import Projects from './components/Projects'
 // import FindMeHere from './components/FindMeHere'
 import Container from './components/Container'
@@ -13,7 +13,7 @@ import LatestBlogs from './components/LatestBlogs'
 
 const App = () => {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className='relative flex justify-center items-center bg-[#0a0a0a] min-h-screen pb-30'>
         <Container>
           {/* Animated Background Gradient */}
@@ -60,8 +60,8 @@ const App = () => {
             "
           />
         </Container>
-      </div>      
-    </>
+      </div>
+    </MotionConfig>
   )
 }
 

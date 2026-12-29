@@ -12,6 +12,10 @@ test('projects: every picture and page on this site exists', () => {
   }
 })
 
+test('projects: each one is described in one short line', () => {
+  for (const { title, description } of projects) assert.ok(description.length <= 50, `${title}: ${description.length} characters`)
+})
+
 test('projects: each one says how it works, and links to its code', () => {
   assert.equal(new Set(projects.map(({ title }) => title)).size, projects.length)
   for (const { title, details, link, tags } of projects) {
