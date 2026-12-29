@@ -1,12 +1,14 @@
 import { motion } from 'motion/react'
 import SectionContainer from './SectionContainer'
 
-const line = 'I build AI agents for banking, from the backend logic to the interface people use.'
+const line = 'I design and build Agentic AI systems and interfaces for banks.'
+const highlight = ['Agentic', 'AI']
 
 const focus = [
-  { name: 'AI agents', tools: 'LangChain, Langflow, RAG' },
+  { name: 'Agentic AI', tools: 'LangChain, Langflow, RAG' },
   { name: 'Agent interfaces', tools: 'AG-UI, A2UI, React' },
   { name: 'Micro frontends', tools: 'TypeScript, BFF, shared SDK' },
+  { name: 'Compilers', tools: 'C++, parsing, scheduling' },
 ]
 
 const Intro = () => {
@@ -21,7 +23,11 @@ const Intro = () => {
         viewport={{ once: true, amount: 0.5 }}
       >
         {line.split(' ').map((word, index) => (
-          <motion.span key={index} variants={{ hidden: { opacity: 0.2 }, shown: { opacity: 1 } }}>
+          <motion.span
+            key={index}
+            className={highlight.includes(word) ? 'font-semibold text-green-400' : undefined}
+            variants={{ hidden: { opacity: 0.2 }, shown: { opacity: 1 } }}
+          >
             {word}{' '}
           </motion.span>
         ))}
