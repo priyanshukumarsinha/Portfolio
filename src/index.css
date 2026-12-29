@@ -127,7 +127,7 @@ html {
   --color-muted-foreground: var(--foreground-muted);
 }
 
-/* Changing the theme from the dock: the new one opens as a circle. See src/lib/theme.ts */
+/* Changing the theme from the dock: the new one opens as a circle. See public/theme.js */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

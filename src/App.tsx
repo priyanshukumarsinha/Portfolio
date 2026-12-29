@@ -36,27 +36,7 @@ const App = () => {
           <Achievements />
           <CTA />
           {/* <FindMeHere /> */}
-          
-          {/* Dock Navigation */}
-          <div className="flex fixed left-1/2 -translate-x-1/2 bottom-0 justify-center pb-6 z-50">
-            <DockElement />
-          </div>
-
-          {/* Bottom Gradient Fade */}
-          <div
-            aria-hidden="true"
-            className="
-              pointer-events-none
-              fixed bottom-0 left-0 right-0
-              w-full
-              h-48
-              z-30
-              bg-gradient-to-t
-              from-background
-              via-background/30
-              to-transparent
-            "
-          />
+          <DockElement />
         </Container>
       </div>
     </MotionConfig>

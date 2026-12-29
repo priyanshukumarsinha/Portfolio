@@ -3,6 +3,7 @@
 :root {
   color-scheme: dark;
   --bg: #0a0a0a;
+  --dock: #19191a;
   --surface: rgb(255 255 255 / 4%);
   --surface-strong: rgb(255 255 255 / 8%);
   --line: rgb(255 255 255 / 12%);
@@ -21,6 +22,7 @@
 :root.light {
   color-scheme: light;
   --bg: #fafafa;
+  --dock: #ffffff;
   --surface: rgb(10 10 10 / 4%);
   --surface-strong: rgb(10 10 10 / 8%);
   --line: rgb(10 10 10 / 12%);

@@ -9,7 +9,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { switchTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { Dock, DockIcon } from "./components/ui/dock";
 
@@ -17,7 +16,6 @@ import { Dock, DockIcon } from "./components/ui/dock";
 import { FaRegEnvelope } from "react-icons/fa";
 import { LuNotebook } from "react-icons/lu";
 import { GoFileDirectory } from "react-icons/go";
-// import { FiArchive } from "react-icons/fi";
 import { GrDocumentText } from "react-icons/gr";
 
 type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
@@ -31,7 +29,7 @@ const Icons = {
 
 const DATA = {
   navbar: [
-    { href: "#", icon: HomeIcon, label: "Home" },
+    { href: "/#", icon: HomeIcon, label: "Home" },
     { href: "mailto:sinhapriyanshukumar05@gmail.com", icon: FaRegEnvelope, label: "Contact" },
   ],
   contact: {
@@ -43,7 +41,7 @@ const DATA = {
       },
         Projects: {
         name: "Projects",
-        url: "#projects",
+        url: "/#projects",
         icon: GoFileDirectory ,
       },
         Resume: {
@@ -51,22 +49,21 @@ const DATA = {
         url: "https://priyanshukumarsinha.github.io/priyanshukumarsinha/PriyanshuKumarSinha.pdf",
         icon: GrDocumentText  ,
       },
-    //     Archive: {
-    //     name: "Archive",
-    //     url: "#",
-    //     icon: FiArchive ,
-    //   }
     },
   },
 }
 
 const iconClass = "size-12 rounded-full hover:bg-surface-strong hover:text-current";
 
+// On every page. The mini apps are plain HTML and have the same dock in public/mini-apps/dock.js
 export default function DockElement(): JSX.Element {
   return (
     <TooltipProvider>
+      {/* The page fades out behind the dock */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-48 bg-gradient-to-t from-background via-background/30 to-transparent" />
+      <nav aria-label="Main" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center">
       <Dock 
-      className="rounded-full bg-dock px-2 sm:px-4 py-2 gap-1 sm:gap-2 shadow-lg border border-border"
+      className="pointer-events-auto mx-0 mt-0 rounded-full bg-dock px-2 sm:px-4 py-2 gap-1 sm:gap-2 shadow-lg border border-border"
       direction="middle">
         {DATA.navbar.map((item) => (
           <DockIcon 
@@ -130,7 +127,7 @@ export default function DockElement(): JSX.Element {
               <button
                 type="button"
                 aria-label="Switch between light and dark"
-                onClick={(event) => switchTheme(event.currentTarget)}
+                onClick={(event) => window.switchTheme(event.currentTarget)}
                 className={cn(buttonVariants({ variant: "ghost", size: "icon" }), iconClass, "relative cursor-pointer")}
               >
                 {/* Both are here, and the theme decides which one shows */}
@@ -144,6 +141,7 @@ export default function DockElement(): JSX.Element {
           </Tooltip>
         </DockIcon>
       </Dock>
+      </nav>
     </TooltipProvider>
   );
 }
