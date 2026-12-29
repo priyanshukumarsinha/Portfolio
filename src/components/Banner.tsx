@@ -10,9 +10,9 @@ const Banner = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-6 md:gap-10 w-full mt-12 md:mt-16"
+        className="relative flex justify-between items-start md:items-center gap-5 md:gap-10 w-full mt-12 md:mt-16"
       >
-        <div className="flex flex-col gap-3 md:gap-4 justify-center items-start">
+        <div className="flex min-w-0 flex-col gap-3 md:gap-4 justify-center items-start">
           <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
             <Letters text="Priyanshu Kumar Sinha" />
           </h1>
@@ -32,10 +32,10 @@ const Banner = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex gap-5 text-xs md:text-sm text-white/60 mt-3"
+            className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/60 mt-1 md:mt-3"
           >
             <span>📍 Bangalore, India</span>
-            <span>•</span>
+            <span aria-hidden="true" className="hidden md:inline">•</span>
             <span>EdgeVerve Systems</span>
           </motion.div>
 
@@ -44,7 +44,7 @@ const Banner = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="group text-sm"
+            className="group whitespace-nowrap text-sm"
           >
             {/* A green dot that sends out a few rings, then rests */}
             <span aria-hidden="true" className="relative mr-2.5 inline-block size-2 rounded-full bg-green-400">
@@ -73,7 +73,7 @@ const Banner = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative flex-shrink-0"
         >
-          <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-2xl overflow-hidden border border-white/10 group">
+          <div className="relative w-24 h-24 md:w-40 md:h-40 rounded-2xl overflow-hidden border border-white/10 group">
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent z-10 group-hover:from-white/20 transition-all duration-300" />
             
             <img

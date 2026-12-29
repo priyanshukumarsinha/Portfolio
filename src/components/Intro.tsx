@@ -1,13 +1,12 @@
 import { motion } from 'motion/react'
 import SectionContainer from './SectionContainer'
-import { Compiler, Pieces, Router } from './WorkDrawings'
 
-const line = 'I build banking apps and the AI agents behind them.'
+const line = 'I design and build banking interfaces and the agentic AI systems behind them.'
 
-const work = [
-  { name: 'Micro frontends', Drawing: Pieces },
-  { name: 'AI agents', Drawing: Router },
-  { name: 'Small languages', Drawing: Compiler },
+const focus = [
+  { name: 'Micro frontends', tools: 'React, TypeScript, BFF' },
+  { name: 'Agentic AI', tools: 'LangChain, Langflow, RAG' },
+  { name: 'Compilers', tools: 'C++, parsing, scheduling' },
 ]
 
 const Intro = () => {
@@ -15,10 +14,10 @@ const Intro = () => {
     <SectionContainer>
       {/* The sentence lights up word by word */}
       <motion.p
-        className="max-w-xl text-2xl md:text-4xl font-semibold leading-snug tracking-tight text-white"
+        className="max-w-2xl text-balance text-xl md:text-3xl font-medium leading-snug md:leading-snug tracking-tight text-white"
         initial="hidden"
         whileInView="shown"
-        variants={{ shown: { transition: { staggerChildren: 0.07, delayChildren: 0.4 } } }}
+        variants={{ shown: { transition: { staggerChildren: 0.05, delayChildren: 0.4 } } }}
         viewport={{ once: true, amount: 0.5 }}
       >
         {line.split(' ').map((word, index) => (
@@ -28,23 +27,36 @@ const Intro = () => {
         ))}
       </motion.p>
 
-      <ul className="mt-8 md:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-        {work.map(({ name, Drawing }, index) => (
-          <motion.li
-            key={name}
-            className="rounded-lg border border-white/10 bg-gradient-to-br from-white/4 to-transparent p-4 flex items-center gap-5 sm:block"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.08 }}
-            viewport={{ once: true }}
-          >
-            <div className="w-32 shrink-0 sm:w-full">
-              <Drawing />
-            </div>
-            <p className="text-base font-medium text-white/80 sm:mt-3 sm:text-center">{name}</p>
-          </motion.li>
+      <motion.dl
+        className="mt-8 md:mt-10"
+        initial="hidden"
+        whileInView="shown"
+        variants={{ shown: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } }}
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        {focus.map(({ name, tools }) => (
+          <div key={name} className="relative flex items-baseline justify-between gap-6 py-3.5 md:py-4">
+            {/* Each line draws itself from the left */}
+            <motion.span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-px origin-left bg-white/12"
+              variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 0.7, ease: 'easeOut' } } }}
+            />
+            <motion.dt
+              className="shrink-0 text-base md:text-lg font-medium text-white"
+              variants={{ hidden: { opacity: 0, y: 8 }, shown: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
+            >
+              {name}
+            </motion.dt>
+            <motion.dd
+              className="text-right text-sm md:text-base text-white/60"
+              variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.5, delay: 0.15 } } }}
+            >
+              {tools}
+            </motion.dd>
+          </div>
         ))}
-      </ul>
+      </motion.dl>
     </SectionContainer>
   )
 }
