@@ -44,11 +44,11 @@ function FindMeHere() {
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
-            <RectangleBox className="flex-col items-center justify-center gap-2 h-28 md:h-32 group hover:border-white/20 hover:bg-white/4 transition-all">
+            <RectangleBox className="flex-col items-center justify-center gap-2 h-28 md:h-32 group hover:border-border-hover hover:bg-surface transition-all">
               <div className="text-3xl md:text-4xl group-hover:scale-110 transition-transform duration-300">
                 {icon}
               </div>
-              <span className="text-xs md:text-sm font-medium text-white/75 group-hover:text-white transition-colors">
+              <span className="text-xs md:text-sm font-medium text-foreground-soft group-hover:text-foreground transition-colors">
                 {label}
               </span>
             </RectangleBox>

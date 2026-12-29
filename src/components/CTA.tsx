@@ -43,12 +43,11 @@ const CTA = () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-white/5 via-transparent to-white/5 p-8 md:p-12"
+        className="relative overflow-hidden rounded-xl border border-border bg-gradient-to-br from-surface via-transparent to-surface p-8 md:p-12"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-transparent to-purple-500/0 pointer-events-none" />
         
         <div className="relative z-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 leading-tight">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 leading-tight">
             Let's Build Something Great
           </h2>
           
@@ -72,8 +71,8 @@ const CTA = () => {
                   inline-flex items-center gap-2 px-5 md:px-6 py-2.5 md:py-3 rounded-lg font-medium text-sm md:text-base
                   transition-colors duration-300 cursor-pointer
                   ${cta.isPrimary
-                    ? 'bg-white text-black hover:bg-white/90 shadow-lg shadow-white/20'
-                    : 'border border-white/20 text-white hover:border-white/40 hover:bg-white/5'
+                    ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20'
+                    : 'border border-border-strong text-foreground hover:border-border-hover hover:bg-surface'
                   }
                 `}
               >

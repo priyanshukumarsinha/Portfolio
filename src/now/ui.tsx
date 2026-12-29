@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import Letters from '../components/Letters'
 import { linkClass, rise } from './styles'
 
-const arrowClass = 'inline-block text-white/60 transition-transform duration-200'
+const arrowClass = 'inline-block text-foreground-muted transition-transform duration-200'
 
 export const BackLink = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} className="group text-sm">
@@ -25,7 +25,7 @@ export const MoreLink = ({ href, children }: { href: string; children: ReactNode
 
 // A page title that comes in letter by letter
 export const Title = ({ text, children }: { text: string; children?: ReactNode }) => (
-  <h1 className="mt-12 md:mt-16 flex items-center gap-4 text-3xl md:text-5xl font-bold text-white tracking-tight">
+  <h1 className="mt-12 md:mt-16 flex items-center gap-4 text-3xl md:text-5xl font-bold text-foreground tracking-tight">
     <span>
       <Letters text={text} />
     </span>

@@ -1,6 +1,6 @@
 // Shared by the Now page and the pages behind it
 export const linkClass =
-  'text-white/80 underline decoration-white/30 underline-offset-4 group-hover:text-white group-hover:decoration-white transition-colors'
+  'text-foreground-soft underline decoration-border-hover underline-offset-4 group-hover:text-foreground group-hover:decoration-foreground transition-colors'
 
 export const rise = {
   hidden: { opacity: 0, y: 12 },

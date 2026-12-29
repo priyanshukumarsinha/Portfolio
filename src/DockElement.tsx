@@ -1,5 +1,5 @@
 import React, { type JSX } from "react";
-import { HomeIcon} from "lucide-react";
+import { HomeIcon, Moon, Sun } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -9,6 +9,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { switchTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { Dock, DockIcon } from "./components/ui/dock";
 
@@ -18,7 +19,6 @@ import { LuNotebook } from "react-icons/lu";
 import { GoFileDirectory } from "react-icons/go";
 // import { FiArchive } from "react-icons/fi";
 import { GrDocumentText } from "react-icons/gr";
-import { RxMoon } from "react-icons/rx";
 
 type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
 
@@ -58,25 +58,19 @@ const DATA = {
     //   }
     },
   },
-  extra: [
-    {
-        name: "Dark",
-        url: "#",
-        icon: RxMoon  ,
-    },
-  ]
-
 }
+
+const iconClass = "size-12 rounded-full hover:bg-surface-strong hover:text-current";
 
 export default function DockElement(): JSX.Element {
   return (
     <TooltipProvider>
       <Dock 
-      className="rounded-full bg-[#19191A] px-4 py-2 shadow-lg border border-[#222222]"
+      className="rounded-full bg-dock px-2 sm:px-4 py-2 gap-1 sm:gap-2 shadow-lg border border-border"
       direction="middle">
         {DATA.navbar.map((item) => (
           <DockIcon 
-          className = "text-white "
+          className = "text-foreground "
           key={item.label}>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -86,7 +80,7 @@ export default function DockElement(): JSX.Element {
                   aria-label={item.label}
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-12 rounded-full hover:bg-[#0f0f0fc4] hover:text-current",
+                    iconClass,
                   )}
                 >
                   <item.icon className="size-4" />
@@ -99,11 +93,11 @@ export default function DockElement(): JSX.Element {
           </DockIcon>
         ))}
 
-        <Separator orientation="vertical" className="h-full bg-[#272727]" />
+        <Separator orientation="vertical" className="h-full bg-border" />
 
         {Object.entries(DATA.contact.social).map(([name, social]) => (
           <DockIcon 
-          className = "text-white"
+          className = "text-foreground"
           key={name}>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -115,7 +109,7 @@ export default function DockElement(): JSX.Element {
                   rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-12 rounded-full hover:bg-[#0f0f0fc4] hover:text-current",
+                    iconClass,
                   )}
                 >
                   <social.icon className="size-4" />
@@ -128,34 +122,27 @@ export default function DockElement(): JSX.Element {
           </DockIcon>
         ))}
 
-        {/* <Separator orientation="vertical" className="h-full bg-[#272727]" /> */}
+        <Separator orientation="vertical" className="h-full bg-border" />
 
-        {/*
-        {DATA.extra.map((item) => (
-          <DockIcon 
-            className = "text-white "
-            key={item.name}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <a
-                  href={item.url}
-                  aria-label={item.name}
-                  className={cn(
-                    buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-12 rounded-full hover:bg-[#0f0f0fc4] hover:text-current",
-                  )}
-                >
-                  <item.icon className="size-4" />
-                </a>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{item.name}</p>
-              </TooltipContent>
-            </Tooltip>
-          </DockIcon>
-        ))}
-        */}
-
+        <DockIcon className="text-foreground">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                aria-label="Switch between light and dark"
+                onClick={(event) => switchTheme(event.currentTarget)}
+                className={cn(buttonVariants({ variant: "ghost", size: "icon" }), iconClass, "relative cursor-pointer")}
+              >
+                {/* Both are here, and the theme decides which one shows */}
+                <Sun className="absolute size-4 scale-0 -rotate-90 transition-transform duration-300 dark:scale-100 dark:rotate-0" />
+                <Moon className="size-4 transition-transform duration-300 dark:scale-0 dark:rotate-90" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p><span className="dark:hidden">Dark</span><span className="hidden dark:inline">Light</span></p>
+            </TooltipContent>
+          </Tooltip>
+        </DockIcon>
       </Dock>
     </TooltipProvider>
   );

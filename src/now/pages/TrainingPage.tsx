@@ -18,8 +18,8 @@ const TrainingPage = () => (
         [totals.hours, 'hours'],
         [totals.sets, 'sets'],
       ].map(([value, label]) => (
-        <p key={label} className="text-sm text-white/70">
-          <span className="mb-1 block text-3xl md:text-5xl font-semibold tracking-tight text-white">
+        <p key={label} className="text-sm text-foreground-soft">
+          <span className="mb-1 block text-3xl md:text-5xl font-semibold tracking-tight text-foreground">
             <Count to={Number(value)} />
           </span>
           {label}
@@ -28,9 +28,9 @@ const TrainingPage = () => (
     </Reveal>
 
     <section className="mt-16">
-      <h2 className="text-lg md:text-xl font-semibold text-white">Workouts each week</h2>
+      <h2 className="text-lg md:text-xl font-semibold text-foreground">Workouts each week</h2>
       <motion.ol
-        className="mt-6 flex h-32 items-end gap-1.5 border-b border-white/15"
+        className="mt-6 flex h-32 items-end gap-1.5 border-b border-border-strong"
         initial="hidden"
         whileInView="shown"
         variants={{ shown: { transition: { staggerChildren: 0.04 } } }}
@@ -38,10 +38,10 @@ const TrainingPage = () => (
       >
         {weeks.map(([week, count], index) => (
           <li key={week} className="flex h-full flex-1 flex-col justify-end text-center">
-            <span className="mb-1 text-xs text-white/60">{count}</span>
+            <span className="mb-1 text-xs text-foreground-muted">{count}</span>
             <motion.span
               aria-hidden="true"
-              className={`origin-bottom rounded-t ${index === weeks.length - 1 ? 'bg-green-400' : 'bg-white/80'}`}
+              className={`origin-bottom rounded-t ${index === weeks.length - 1 ? 'bg-highlight' : 'bg-mark'}`}
               style={{ height: `${(count / most) * 80}%` }}
               variants={{ hidden: { scaleY: 0 }, shown: { scaleY: 1, transition: { duration: 0.4, ease: 'easeOut' } } }}
             />
@@ -52,15 +52,15 @@ const TrainingPage = () => (
           </li>
         ))}
       </motion.ol>
-      <p className="mt-2 flex justify-between text-sm text-white/60">
+      <p className="mt-2 flex justify-between text-sm text-foreground-muted">
         <span>{short(weeks[0][0])}</span>
         <span>This week, so far</span>
       </p>
     </section>
 
     <section className="mt-16">
-      <h2 className="text-lg md:text-xl font-semibold text-white">What got stronger</h2>
-      <p className="mt-2 text-base leading-relaxed text-white/70">
+      <h2 className="text-lg md:text-xl font-semibold text-foreground">What got stronger</h2>
+      <p className="mt-2 text-base leading-relaxed text-foreground-soft">
         Best set, each session. The dip was a planned easy week.
       </p>
       <div className="mt-8 grid gap-x-12 gap-y-12 md:grid-cols-2">

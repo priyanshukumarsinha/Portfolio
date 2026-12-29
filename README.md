@@ -37,7 +37,8 @@ npm run dev
 | Mini apps | `public/mini-apps/` |
 | Introduction | `src/components/Intro.tsx` |
 | Achievements | `src/components/Achievements.tsx` |
-| Colours and theme | `src/index.css` |
+| Colours, light and dark | the tokens at the top of `src/index.css`. For the mini apps, `public/mini-apps/theme.css` |
+| My picture | `public/me.jpg` |
 | Playground examples and texts | `src/playground/languages.ts` |
 | Now page: what I am doing these days | `src/data/now.ts` |
 | Bookshelf | `src/data/reading.ts` |

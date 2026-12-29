@@ -13,7 +13,7 @@ interface TagProps {
 
 const Tags = ({tag}: TagProps) => {
   return (
-    <div className="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 rounded-md bg-white/6 border border-white/12 text-white text-xs md:text-sm w-fit hover:bg-white/10 hover:border-white/20 transition-all cursor-default group">
+    <div className="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 rounded-md bg-surface border border-border text-foreground text-xs md:text-sm w-fit hover:bg-surface-strong hover:border-border-hover transition-all cursor-default group">
         {/* icon */}
         <span className="text-sm md:text-base group-hover:scale-110 transition-transform">
           {tag.icon}

@@ -20,25 +20,25 @@ const Branch = ({ name, folder, path, link }: { name: string; folder: Folder; pa
   if (!folder.folders)
     return (
       <li>
-        <a href={`${link}/tree/main/${path}`} className={`${row} pl-8 text-white/80 hover:bg-white/5`}>
-          <FolderIcon aria-hidden="true" className="size-4 shrink-0 text-white/50" />
+        <a href={`${link}/tree/main/${path}`} className={`${row} pl-8 text-foreground-soft hover:bg-surface`}>
+          <FolderIcon aria-hidden="true" className="size-4 shrink-0 text-foreground-faint" />
           {name}
-          <span className="ml-auto text-sm text-white/50">{files(folder.count)}</span>
+          <span className="ml-auto text-sm text-foreground-faint">{files(folder.count)}</span>
         </a>
       </li>
     )
 
   return (
     <li>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={`${row} cursor-pointer text-white/90 hover:bg-white/5`}>
-        <ChevronRight aria-hidden="true" className={`size-4 shrink-0 text-white/50 transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={`${row} cursor-pointer text-foreground-strong hover:bg-surface`}>
+        <ChevronRight aria-hidden="true" className={`size-4 shrink-0 text-foreground-faint transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
         {open ? (
-          <FolderOpen aria-hidden="true" className="size-4 shrink-0 text-green-400" />
+          <FolderOpen aria-hidden="true" className="size-4 shrink-0 text-highlight" />
         ) : (
-          <FolderIcon aria-hidden="true" className="size-4 shrink-0 text-white/60" />
+          <FolderIcon aria-hidden="true" className="size-4 shrink-0 text-foreground-muted" />
         )}
         {name}
-        <span className="ml-auto text-sm text-white/50">{files(folder.count)}</span>
+        <span className="ml-auto text-sm text-foreground-faint">{files(folder.count)}</span>
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -49,7 +49,7 @@ const Branch = ({ name, folder, path, link }: { name: string; folder: Folder; pa
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
           >
-            <div className="ml-4 border-l border-white/10 pl-2">
+            <div className="ml-4 border-l border-border pl-2">
               <Tree folder={folder} path={`${path}/`} link={link} />
             </div>
           </motion.div>
@@ -69,8 +69,8 @@ const Tree = ({ folder, path = '', link }: { folder: Folder; path?: string; link
       ))}
     {[...(folder.files ?? [])].sort(visibleFirst).map((name) => (
       <li key={name}>
-        <a href={`${link}/blob/main/${encodeURI(path + name)}`} className={`${row} pl-8 text-white/65 transition-colors hover:bg-white/5 hover:text-white`}>
-          <FileText aria-hidden="true" className="size-4 shrink-0 text-white/40" />
+        <a href={`${link}/blob/main/${encodeURI(path + name)}`} className={`${row} pl-8 text-foreground-muted transition-colors hover:bg-surface hover:text-foreground`}>
+          <FileText aria-hidden="true" className="size-4 shrink-0 text-foreground-faint" />
           <span className="min-w-0 break-words">{name}</span>
         </a>
       </li>

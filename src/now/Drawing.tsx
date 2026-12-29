@@ -1,9 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import type { NowDrawing } from '../data/now'
 
-const light = '#d4d4d4'
-const dim = '#5a5a5a'
-
 // All drawings share one 136 by 76 canvas, so they line up beside the headings
 
 // Pieces going into place one at a time, with the last one still open
@@ -24,7 +21,7 @@ const Blocks = () => (
         width="30"
         height="30"
         rx="5"
-        fill={light}
+        className="fill-mark"
         variants={{
           hidden: { opacity: 0, y: -14 },
           shown: { opacity: 1, y: 0, transition: { duration: 0.3, delay: 0.25 + index * 0.16, ease: 'easeOut' } },
@@ -38,7 +35,7 @@ const Blocks = () => (
       height="27"
       rx="4"
       fill="none"
-      stroke={light}
+      className="stroke-mark"
       strokeWidth="3"
       strokeDasharray="6 5"
       variants={{
@@ -67,7 +64,7 @@ const Tree = () => (
         <motion.path
           key={`${x}-${y}`}
           d={`M${parentX} ${parentY} L${x} ${y}`}
-          stroke={dim}
+          className="stroke-mark-dim"
           strokeWidth="3"
           fill="none"
           variants={{
@@ -83,7 +80,7 @@ const Tree = () => (
         cx={x}
         cy={y}
         r="8"
-        fill={light}
+        className="fill-mark"
         variants={{
           hidden: { opacity: 0, scale: 0 },
           shown: { opacity: 1, scale: 1, transition: { duration: 0.25, delay: 0.25 + index * 0.14 } },
@@ -112,9 +109,9 @@ const Dumbbell = () => (
       },
     }}
   >
-    <rect x="4" y="38" width="128" height="8" rx="4" fill={dim} />
+    <rect x="4" y="38" width="128" height="8" rx="4" className="fill-mark-dim" />
     {plates.map(({ x, y, height }) => (
-      <rect key={x} x={x} y={y} width="12" height={height} rx="4" fill={light} />
+      <rect key={x} x={x} y={y} width="12" height={height} rx="4" className="fill-mark" />
     ))}
   </motion.g>
 )

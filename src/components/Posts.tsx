@@ -27,9 +27,9 @@ const Posts = () => {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col gap-3 rounded-lg border border-white/10 bg-gradient-to-br from-white/4 to-transparent p-4 md:p-5 transition-colors hover:border-white/25"
+              className="group flex h-full flex-col gap-3 rounded-lg border border-border bg-gradient-to-br from-surface to-transparent p-4 md:p-5 transition-colors hover:border-border-hover"
             >
-              <span className="flex items-center gap-2 text-sm text-white/60">
+              <span className="flex items-center gap-2 text-sm text-foreground-muted">
                 <FaLinkedin aria-hidden="true" className="transition-transform group-hover:scale-115" />
                 <time dateTime={date}>{day(date)}</time>
                 {likes > 0 && (
@@ -40,15 +40,15 @@ const Posts = () => {
                   </span>
                 )}
               </span>
-              <span className="text-base md:text-lg font-semibold leading-snug text-white">{title}</span>
-              <span className="line-clamp-2 text-sm md:text-base text-white/65">{text}</span>
+              <span className="text-base md:text-lg font-semibold leading-snug text-foreground">{title}</span>
+              <span className="line-clamp-2 text-sm md:text-base text-foreground-muted">{text}</span>
             </a>
           </motion.li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-white/50">
+      <p className="mt-4 text-sm text-foreground-faint">
         Feed by{' '}
-        <a href="https://www.sociablekit.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">
+        <a href="https://www.sociablekit.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
           SociableKIT
         </a>
       </p>

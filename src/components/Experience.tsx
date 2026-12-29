@@ -48,7 +48,7 @@ const Experience = () => {
         {/* The line draws itself downwards, through both jobs */}
         <motion.span
           aria-hidden="true"
-          className="absolute left-[5px] top-2 bottom-0 w-0.5 origin-top bg-white/20"
+          className="absolute left-[5px] top-2 bottom-0 w-0.5 origin-top bg-border-strong"
           initial={{ scaleY: 0 }}
           whileInView={{ scaleY: 1 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
@@ -65,23 +65,23 @@ const Experience = () => {
           >
             <motion.span
               aria-hidden="true"
-              className={`absolute left-0 top-2 size-3 rounded-full ring-4 ring-[#0a0a0a] ${isCurrent ? 'bg-green-400' : 'bg-white/60'}`}
+              className={`absolute left-0 top-2 size-3 rounded-full ring-4 ring-background ${isCurrent ? 'bg-highlight' : 'bg-foreground-muted'}`}
               variants={{ hidden: { scale: 0 }, shown: { scale: 1, transition: { type: 'spring', bounce: 0.5, duration: 0.6 } } }}
             />
-            <h3 className="text-lg md:text-xl font-semibold text-white">{role}</h3>
-            <p className="mt-1 text-sm text-white/60">
+            <h3 className="text-lg md:text-xl font-semibold text-foreground">{role}</h3>
+            <p className="mt-1 text-sm text-foreground-muted">
               {company}, {period}
             </p>
             <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {work.map(({ icon: Icon, text }) => (
                 <motion.li
                   key={text}
-                  className="group flex items-center gap-3 rounded-lg border border-white/10 bg-gradient-to-br from-white/4 to-transparent p-3 text-sm md:text-base text-white/80 transition-colors hover:border-white/20"
+                  className="group flex items-center gap-3 rounded-lg border border-border bg-gradient-to-br from-surface to-transparent p-3 text-sm md:text-base text-foreground-soft transition-colors hover:border-border-hover"
                   variants={{ hidden: { opacity: 0, x: -12 }, shown: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
                 >
                   <motion.span
                     aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-md bg-white/8 text-white"
+                    className="grid size-9 shrink-0 place-items-center rounded-md bg-surface text-foreground"
                     variants={{
                       hidden: { scale: 0.4, rotate: -30 },
                       shown: { scale: 1, rotate: 0, transition: { type: 'spring', bounce: 0.5, duration: 0.7, delay: 0.1 } },

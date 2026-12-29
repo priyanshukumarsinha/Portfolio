@@ -11,11 +11,11 @@ function HeadingDiv({heading, moreTitle, moreLink}: {heading: string, moreTitle?
             moreTitle && (
                 <a href={moreLink} target="_blank" rel="noopener noreferrer" className="mb-5 md:mb-7">
                     <div className='flex items-center gap-2 cursor-pointer group flex-shrink-0'>
-                        <p className="text-white/70 underline underline-offset-4 text-base md:text-lg font-medium decoration-gray-600 hover:decoration-white hover:text-white/90 transition-all">
+                        <p className="text-foreground-soft underline underline-offset-4 text-base md:text-lg font-medium decoration-border-hover hover:decoration-foreground hover:text-foreground-strong transition-all">
                             {moreTitle}
                         </p>
                         <FaChevronRight 
-                            className='text-white text-sm opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300'
+                            className='text-foreground text-sm opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300'
                         />
                     </div>
                 </a>

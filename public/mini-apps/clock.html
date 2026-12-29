@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clock | Mini apps</title>
   <meta name="description" content="An analogue clock drawn on a canvas.">
@@ -33,6 +34,10 @@
       c.stroke();
     };
 
+    // The theme's own colours, read each time as the theme can change
+    const styles = getComputedStyle(document.documentElement);
+    const token = (name) => styles.getPropertyValue(name);
+
     const draw = () => {
       const size = canvas.clientWidth;
       const scale = devicePixelRatio || 1;
@@ -45,10 +50,10 @@
       c.beginPath();
       c.arc(0, 0, 97, 0, Math.PI * 2);
       c.lineWidth = 1.5;
-      c.strokeStyle = "rgb(255 255 255 / 24%)";
+      c.strokeStyle = token("--line-strong");
       c.stroke();
 
-      c.fillStyle = "rgb(255 255 255 / 72%)";
+      c.fillStyle = token("--text-soft");
       c.font = "600 11px ui-sans-serif, system-ui, sans-serif";
       c.textAlign = "center";
       c.textBaseline = "middle";
@@ -59,12 +64,12 @@
 
       const now = new Date();
       const { hour, minute, second } = anglesAt(now, !still.matches);
-      hand(hour, 45, 5, "#fff");
-      hand(minute, 66, 3, "#fff");
-      hand(second, 72, 1, "#22c55e", 14);
+      hand(hour, 45, 5, token("--text"));
+      hand(minute, 66, 3, token("--text"));
+      hand(second, 72, 1, token("--good"), 14);
       c.beginPath();
       c.arc(0, 0, 3, 0, Math.PI * 2);
-      c.fillStyle = "#22c55e";
+      c.fillStyle = token("--good");
       c.fill();
 
       const text = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });

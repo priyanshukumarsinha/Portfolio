@@ -24,15 +24,15 @@ const Progress = ({ done, total }: { done: number; total: number }) => {
 
   return (
     <div ref={ref} className="mt-5">
-      <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-white/10">
+      <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-surface-strong">
         <motion.div
-          className="h-1 origin-left rounded-full bg-white/80"
+          className="h-1 origin-left rounded-full bg-mark"
           initial={false}
           animate={{ scaleX: inView || reduced ? part : 0 }}
           transition={{ duration: reduced ? 0 : duration, ease: 'easeOut' }}
         />
       </div>
-      <p className="mt-2 text-sm text-white/60 tabular-nums">
+      <p className="mt-2 text-sm text-foreground-muted tabular-nums">
         <span aria-hidden="true">
           {reduced ? done : count} of {total} done
         </span>

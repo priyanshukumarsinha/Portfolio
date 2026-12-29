@@ -15,14 +15,14 @@ const Chapters = ({ number, total, name }: { number: number; total: number; name
         <motion.span
           key={index}
           className={`h-1.5 flex-1 origin-bottom rounded-full ${
-            index + 1 < number ? 'bg-white/80' : index + 1 === number ? 'bg-green-400' : 'bg-white/15'
+            index + 1 < number ? 'bg-mark' : index + 1 === number ? 'bg-highlight' : 'bg-surface-strong'
           }`}
           variants={{ hidden: { opacity: 0, scaleY: 0 }, shown: { opacity: 1, scaleY: 1 } }}
         />
       ))}
     </motion.div>
-    <p className="mt-3 text-sm text-white/60">
-      Chapter {number} of {total}: <span className="text-white/90">{name}</span>
+    <p className="mt-3 text-sm text-foreground-muted">
+      Chapter {number} of {total}: <span className="text-foreground-strong">{name}</span>
     </p>
   </div>
 )
