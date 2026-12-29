@@ -54,7 +54,14 @@ const Achievements = () => {
             className="group border border-white/10 rounded-lg p-4 md:p-5 hover:border-white/20 transition-all duration-300 bg-gradient-to-br from-white/4 to-transparent"
           >
             <div className="flex gap-3 items-start mb-2">
-              <div className="text-amber-400 mt-0.5 text-sm md:text-base flex-shrink-0">{achievement.icon}</div>
+              <motion.div
+                className="text-amber-400 mt-0.5 text-sm md:text-base flex-shrink-0"
+                whileInView={{ rotate: [0, -14, 10, -5, 0] }}
+                transition={{ duration: 0.7, delay: 0.35 + (idx % 2) * 0.1 }}
+                viewport={{ once: true, amount: 1 }}
+              >
+                {achievement.icon}
+              </motion.div>
               <h3 className="text-sm md:text-base font-semibold text-white line-clamp-2">
                 {achievement.title}
               </h3>

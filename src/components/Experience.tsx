@@ -86,22 +86,35 @@ const Experience = () => {
 
             <p className="text-xs text-white/40 mb-3">{exp.location}</p>
 
-            <div className="relative">
-              {/* Vertical line */}
-              <div className="absolute left-1 top-0 bottom-0 w-0.5 bg-white/20" />
+            {/* The line draws itself downwards and the points follow it */}
+            <motion.div
+              className="relative"
+              initial="hidden"
+              whileInView="shown"
+              variants={{ shown: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              <motion.div
+                className="absolute left-1 top-0 bottom-0 w-0.5 origin-top bg-white/20"
+                variants={{ hidden: { scaleY: 0 }, shown: { scaleY: 1, transition: { duration: 0.8, ease: 'easeOut' } } }}
+              />
               
               <ul className="space-y-2">
                 {exp.highlights.map((highlight, hIdx) => (
-                  <li key={hIdx} className="relative flex gap-0 text-xs md:text-sm text-white/70 leading-relaxed transition-colors duration-200 pl-4 group/item cursor-pointer">
+                  <motion.li
+                    key={hIdx}
+                    variants={{ hidden: { opacity: 0, x: -8 }, shown: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
+                    className="relative flex gap-0 text-xs md:text-sm text-white/70 leading-relaxed transition-colors duration-200 pl-4 group/item cursor-pointer"
+                  >
                     {/* Horizontal connector line */}
                     <span className="absolute left-1.5 top-2 w-1.5 h-0.5 bg-white/20 group-hover/item:bg-white/60 transition-all duration-300" />
                     <span className="group-hover/item:text-white group-hover/item:translate-x-1 transition-all duration-300">
                       {highlight}
                     </span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           </motion.div>
         ))}
       </div>

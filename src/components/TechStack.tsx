@@ -40,17 +40,20 @@ const TechStack = () => {
       <HeadingDiv heading="Tech Stack" />
       
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        viewport={{ once: true }}
+        initial="hidden"
+        whileInView="shown"
+        variants={{ shown: { transition: { staggerChildren: 0.035 } } }}
+        viewport={{ once: true, amount: 0.2 }}
         className="flex flex-wrap gap-2 md:gap-3"
       >
         {techStack.map((tech, idx) => (
           <motion.div
             key={idx}
-            whileHover={{ scale: 1.05, y: -2 }}
-            transition={{ duration: 0.2 }}
+            variants={{
+              hidden: { opacity: 0, scale: 0.85, y: 8 },
+              shown: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', duration: 0.5, bounce: 0.35 } },
+            }}
+            whileHover={{ scale: 1.05, y: -2, transition: { duration: 0.2 } }}
           >
             <Tags tag={tech} />
           </motion.div>

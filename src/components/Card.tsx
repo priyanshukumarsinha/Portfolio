@@ -14,12 +14,21 @@ const Card = ({ project }: { project?: Project }) => {
     >
       {/* Image Section */}
       <div className="relative overflow-hidden aspect-[16/8] bg-gradient-to-br from-white/10 to-transparent">
-        <img
-          src={project.imageUrl}
-          alt=""
-          loading="lazy"
-          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-        />
+        {/* The photo settles into place as the card arrives */}
+        <motion.div
+          className="h-full"
+          initial={{ scale: 1.12 }}
+          whileInView={{ scale: 1 }}
+          transition={{ duration: 0.9, ease: 'easeOut' }}
+          viewport={{ once: true }}
+        >
+          <img
+            src={project.imageUrl}
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-40" />
       </div>
 
