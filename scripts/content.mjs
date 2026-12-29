@@ -1,5 +1,5 @@
 // Collects what the project pages show: the files and README of each repository,
-// and which of my dev.to articles name each project.
+// and which of my dev.to articles and LinkedIn posts name each project.
 //
 //   npm run content
 //
@@ -124,3 +124,52 @@ for (const { id } of await get('https://dev.to/api/articles?username=priyanshuku
 }
 writeFileSync('src/data/articles.json', `${JSON.stringify(articles, null, 2)}\n`)
 console.log(articles.map(({ title, projects }) => `${title.slice(0, 40)}: ${projects}`).join('\n'))
+
+// LinkedIn has no feed of its own for a personal profile, so this one is made by SociableKIT
+const feed = 'https://data.accentapi.com/feed/25738120.json'
+
+// Posts use bold and italic letters from the maths part of Unicode. NFKC turns them into normal ones,
+// so that they can be searched, and read out loud
+const plain = (html) =>
+  html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .normalize('NFKC')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ (?=[.,!?\n])/g, '')
+    .trim()
+
+const shorten = (text, length) => (text.length <= length ? text : `${text.slice(0, text.lastIndexOf(' ', length)).replace(/[.,;:]$/, '')}…`)
+
+try {
+  const { posts } = await get(feed)
+  const own = posts.filter(({ id, reposted }) => /^\d+$/.test(id) && reposted !== '1')
+  if (own.length === 0) throw new Error('the feed has no posts')
+  const saved = own
+    .map(({ id, description, post_date, likes_count }) => {
+      const text = plain(description)
+      const [title, ...rest] = text.split('\n').filter((line) => line.trim())
+      return {
+        title: shorten(title, 110),
+        // a quote at the start says nothing about the post
+        text: shorten(rest.filter((line) => !/^["“]/.test(line)).join(' '), 180),
+        // the day in India
+        date: new Date(new Date(post_date).getTime() + 5.5 * 3600 * 1000).toISOString().slice(0, 10),
+        href: `https://www.linkedin.com/feed/update/urn:li:activity:${id}/`,
+        likes: Number(likes_count) || 0,
+        projects: projects.filter((project) => matches(project, text)).map(({ slug }) => slug),
+      }
+    })
+    .sort((a, b) => b.date.localeCompare(a.date))
+  writeFileSync('src/data/posts.json', `${JSON.stringify(saved, null, 2)}\n`)
+  console.log(saved.map(({ title, projects }) => `LinkedIn: ${title.slice(0, 40)}: ${projects}`).join('\n'))
+} catch (error) {
+  // Someone else runs the feed, so when it is down the posts from last time stay
+  console.error(`LinkedIn posts not updated: ${error.message}`)
+}

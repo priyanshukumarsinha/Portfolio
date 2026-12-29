@@ -1,10 +1,15 @@
+import saved from './posts.json' with { type: 'json' }
+
 export interface Post {
-  // the words of the post, as they are on LinkedIn
+  title: string
+  // the start of the post, after its title
   text: string
   date: string
   href: string
+  likes: number
+  // the projects that the whole post names
+  projects: string[]
 }
 
-// Newest first. LinkedIn has no public feed, so posts are added here by hand.
-// A post that names a project also shows up on the page of that project
-export const posts: Post[] = []
+// My LinkedIn posts, newest first. scripts/content.mjs writes posts.json
+export const posts: Post[] = saved

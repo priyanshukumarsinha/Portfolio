@@ -1,0 +1,41 @@
+[
+  {
+    "title": "This update took longer to ship than some of my features 😂",
+    "text": "Happy to share that I'm now a Full-time Product Engineer at EdgeVerve!",
+    "date": "2026-12-14",
+    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7538120832129167360/",
+    "likes": 61,
+    "projects": []
+  },
+  {
+    "title": "How Did I Optimize Thread Usage to Handle Thousands of Requests?",
+    "text": "In the world of web development, efficiency is everything. While exploring networking and systems programming, I embarked on a journey to build a custom HTTP server in C++. What…",
+    "date": "2025-01-11",
+    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7283835425343881216/",
+    "likes": 61,
+    "projects": [
+      "http-server"
+    ]
+  },
+  {
+    "title": "Solving Problems, One API at a Time: Our WebShield Journey",
+    "text": "A few days ago, my teammates Sneha R, Vishrutha G J, Adithi Shetty and I participated in one of our first hackathons, organized by 0x.Day in collaboration with Sri Manakula…",
+    "date": "2025-01-04",
+    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7281247464580399104/",
+    "likes": 105,
+    "projects": [
+      "webshield"
+    ]
+  },
+  {
+    "title": "2024: Steps Forward, Lessons Learned, and Milestones Reached",
+    "text": "As 2024 comes to an end, I’ve been reflecting on a year that has been all about taking steps—small, consistent ones that have helped me grow and learn in ways I never imagined…",
+    "date": "2025-01-01",
+    "href": "https://www.linkedin.com/feed/update/urn:li:activity:7280210692496891905/",
+    "likes": 526,
+    "projects": [
+      "vichaar",
+      "http-server"
+    ]
+  }
+]
