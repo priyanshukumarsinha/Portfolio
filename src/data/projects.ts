@@ -45,15 +45,16 @@ export const projects: Project[] = [
   {
     title: 'SchedLang',
     slug: 'schedlang',
-    description: 'See which real-time task will be late.',
+    description: 'A command line tool that finds late tasks.',
     details: [
+      'Give it a file of real-time tasks. It prints when each one runs and which one is late.',
       'Written from scratch: a lexer, an LL(1) recursive descent parser, a syntax tree and a scheduler.',
       'Compares two methods, highest priority first and earliest deadline first, on the same tasks.',
       'Tested against a second scheduler written in a different way, with 400 random programs.',
     ],
     link: repo('SchedLang'),
     imageUrl: '/projects/schedlang.jpg',
-    tags: ['C++', 'Compiler Design', 'Scheduling'],
+    tags: ['C++', 'Command Line', 'Compiler Design', 'Scheduling'],
     action: { label: 'Try it', href: 'https://schedlang.vercel.app/' },
   },
   {
