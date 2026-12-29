@@ -4,6 +4,8 @@ export interface NowItem {
   text: string
   link?: { label: string; href: string }
   progress?: { done: number; total: number }
+  // a small drawing that goes with the item
+  drawing?: 'tree'
 }
 
 // The day this list was last checked, as YYYY-MM-DD
@@ -13,7 +15,7 @@ export const now: NowItem[] = [
   {
     label: 'Building',
     title: 'Vichaar, my blogging platform',
-    text: 'I am going back through all of it and fixing it one piece at a time, the front end first. The plan is two hours a night, until nothing in it is half done.',
+    text: 'I am going back through all of it and fixing it one piece at a time, the front end first. The plan is two hours a night, until nothing is half done.',
     link: { label: 'See the code', href: 'https://github.com/priyanshukumarsinha/Vichaar' },
   },
   {
@@ -21,6 +23,7 @@ export const now: NowItem[] = [
     title: 'Binary trees',
     text: "One to three problems a day from Striver's A2Z sheet. I solve them on paper first and type them later.",
     progress: { done: 226, total: 495 },
+    drawing: 'tree',
   },
   {
     label: 'Reading',

@@ -51,9 +51,17 @@ const Banner = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-sm text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
+            className="group text-sm"
           >
-            What I'm doing now
+            <span className="text-white/80 underline decoration-white/30 underline-offset-4 group-hover:text-white group-hover:decoration-white transition-colors">
+              What I'm doing now
+            </span>
+            <span
+              aria-hidden="true"
+              className="ml-2 inline-block text-white/60 transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </motion.a>
         </div>
         
