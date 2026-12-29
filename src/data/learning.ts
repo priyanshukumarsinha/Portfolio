@@ -12,7 +12,7 @@ export const topics: [string, number, number][] = [
   ['Greedy', 0, 14],
   ['Sliding window', 0, 13],
   ['Stacks and queues', 25, 31],
-  ['Binary trees', 15, 32],
+  ['Binary trees', 16, 32],
   ['Binary search trees', 0, 15],
   ['Heaps', 0, 20],
   ['Graphs', 0, 46],
@@ -41,4 +41,5 @@ export const solved: { name: string; href?: string }[] = [
   { name: 'Children sum' },
   { name: 'Zigzag level order', href: 'https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/' },
   { name: 'Boundary traversal', href: 'https://www.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/1' },
+  { name: 'Vertical order traversal', href: 'https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/' },
 ]
