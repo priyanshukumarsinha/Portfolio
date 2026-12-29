@@ -1,7 +1,7 @@
 import { MotionConfig, motion } from 'motion/react'
 import { now, updated } from '../data/now'
+import Drawing from './Drawing'
 import Progress from './Progress'
-import TreeDrawing from './TreeDrawing'
 
 const updatedText = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -14,6 +14,11 @@ const linkClass =
   'text-white/80 underline decoration-white/30 underline-offset-4 group-hover:text-white group-hover:decoration-white transition-colors'
 
 const arrowClass = 'inline-block text-white/60 transition-transform duration-200'
+
+const rise = {
+  hidden: { opacity: 0, y: 12 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
+} as const
 
 const Now = () => {
   return (
@@ -30,7 +35,20 @@ const Now = () => {
 
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
             <h1 className="mt-12 md:mt-16 flex items-center gap-4 text-3xl md:text-5xl font-bold text-white tracking-tight">
-              Now
+              <span className="sr-only">Now</span>
+              <span aria-hidden="true" className="flex">
+                {[...'Now'].map((letter, index) => (
+                  <motion.span
+                    key={letter}
+                    className="inline-block"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.1 + index * 0.1, ease: 'easeOut' }}
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </span>
               <span aria-hidden="true" className="relative mt-1 flex size-2.5 md:size-3">
                 <span className="absolute inline-flex size-full rounded-full bg-green-400 opacity-60 motion-safe:animate-[ping_1.6s_ease-out_2]" />
                 <span className="relative inline-flex size-full rounded-full bg-green-400" />
@@ -53,16 +71,18 @@ const Now = () => {
                 />
                 <motion.div
                   className="grid gap-2 md:grid-cols-[8rem_1fr] md:gap-8 py-8 md:py-10"
-                  initial={{ opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.05 }}
+                  initial="hidden"
+                  whileInView="shown"
+                  variants={{ shown: { transition: { staggerChildren: 0.12 } } }}
                   viewport={{ once: true, amount: 0.25 }}
                 >
-                  <p className="text-sm md:text-base md:leading-7 text-white/60">{label}</p>
-                  <div>
+                  <motion.p variants={rise} className="text-sm md:text-base md:leading-7 text-white/60">
+                    {label}
+                  </motion.p>
+                  <motion.div variants={rise}>
                     <div className="flex items-center justify-between gap-6">
                       <h2 className="text-lg md:text-xl font-semibold text-white">{title}</h2>
-                      {drawing === 'tree' && <TreeDrawing />}
+                      <Drawing name={drawing} />
                     </div>
                     <p className="mt-2 text-base leading-relaxed text-white/70">{text}</p>
                     {progress && <Progress {...progress} />}
@@ -74,7 +94,7 @@ const Now = () => {
                         </span>
                       </a>
                     )}
-                  </div>
+                  </motion.div>
                 </motion.div>
               </section>
             ))}
