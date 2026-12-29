@@ -11,6 +11,10 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, "index.html"),
         playground: path.resolve(__dirname, "playground/index.html"),
+        now: path.resolve(__dirname, "now/index.html"),
+        training: path.resolve(__dirname, "now/training/index.html"),
+        learning: path.resolve(__dirname, "now/learning/index.html"),
+        reading: path.resolve(__dirname, "now/reading/index.html"),
       },
     },
   },
