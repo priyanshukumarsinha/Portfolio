@@ -7,9 +7,9 @@ export interface Lift {
 
 // Everything here comes from my Hevy log
 export const since = '2026-09-21'
-export const until = '2026-12-29'
+export const until = '2026-12-30'
 
-export const totals = { workouts: 58, hours: 82, sets: 1273 }
+export const totals = { workouts: 59, hours: 83, sets: 1292 }
 
 // Workouts in each week, by the Monday it starts on
 export const weeks: [string, number][] = [
@@ -27,7 +27,7 @@ export const weeks: [string, number][] = [
   ['2026-12-07', 4],
   ['2026-12-14', 5],
   ['2026-12-21', 5],
-  ['2026-12-28', 2],
+  ['2026-12-28', 3],
 ]
 
 export const lifts: Lift[] = [
@@ -127,6 +127,7 @@ export const lifts: Lift[] = [
       ['2026-12-19', 25],
       ['2026-12-23', 35],
       ['2026-12-26', 35],
+      ['2026-12-30', 35],
     ],
   },
   {
