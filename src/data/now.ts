@@ -24,7 +24,7 @@ export interface NowItem {
 }
 
 // The day this list was last checked, as YYYY-MM-DD
-export const updated = '2026-12-30'
+export const updated = '2026-12-31'
 
 export const now: NowItem[] = [
   {
